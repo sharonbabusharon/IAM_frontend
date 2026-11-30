@@ -1,4 +1,10 @@
 <script>
+  import { location_label } from "$lib/portal/reference.js";
+  import Predictive_input from "$lib/portal/predictive_input.svelte";
+  import Interview_editor from "$lib/portal/interview_editor.svelte";
+  import Job_preview from "$lib/portal/job_preview.svelte";
+  import { description_template } from "$lib/portal/review_rules.js";
+
   import { page } from "$app/stores";
   import { onMount as on_mount } from "svelte";
   import { notice_periods, work_types, relocation_options } from "$lib/portal/filter_options.js";
@@ -30,11 +36,8 @@
   let payment = ""; // "" | paying | pending: the out-of-pocket fee for `completed`
   $: skill_options = $skill_terms.map((term) => term.name);
   // Manual: interview rounds = the number of stages the recruiter lists.
-  $: stage_list = stages
-    .split("\n")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  $: form.rounds = stage_list.length;
+  $: stage_list = form.interview_stages.map((s) => typeof s === "string" ? s : s.title).filter(Boolean);
+  $: form.rounds = form.interview_stages.length;
   $: chosen_company = companies.find((c) => c.slug === form.company);
   on_mount(async () => {
     const [mine, drafts, settings] = await Promise.all([
@@ -58,6 +61,7 @@
       form = {
         ...new_job_form(),
         title: job.title,
+        vacancies: job.vacancies || 1,
         tier: job.tier === "Free" ? "Free" : "Premium",
         company: job.company_slug ?? "",
         company_name: job.company_slug ? "" : job.company_name,
@@ -76,16 +80,18 @@
         external_url: job.external_url ?? "",
         description: job.description,
       };
-      stages = job.interview_stages.join("\n");
+      form.interview_stages = job.interview_details || (job.interview_stages || []).map((title) => ({ title, duration: "", description: "" }));
     } else if (draft && drafts.ok) {
       const found = drafts.data.find((d) => d.id === draft);
       if (found) {
         draft_id = found.id;
         ({ stages = "", ...form } = { ...new_job_form(), ...found.form });
+        if (!form.interview_stages.length && stages) form.interview_stages = stages.split("\n").filter(Boolean).map((title) => ({ title, duration: "", description: "" }));
       }
     }
   });
   $: if (form.tier === "Free") {
+    form.company = "";
     form.salary_hidden = false;
     form.application = "Easy apply";
   }
@@ -175,6 +181,8 @@
       notice_periods: form.notice,
       relocation: form.relocation,
       interview_stages: stage_list,
+      interview_details: form.interview_stages,
+      vacancies: Number(form.vacancies),
       application: form.application,
       external_url: form.external_url,
       description: form.description,
@@ -276,7 +284,7 @@
             >Company connection<select
               class="field_input"
               bind:value={form.company}
-              disabled={!!editing_id}
+              disabled={form.tier === "Free" || !!editing_id}
               ><option value="">Unlinked / confidential</option
               >{#each companies as company}<option value={company.slug}
                   >{company.name} · {company.role === "admin" ? "admin" : company.role === "hr" ? "HR" : "member"}</option
@@ -307,41 +315,17 @@
         </section>
         <section class="workspace_panel">
           <h2>02 / The work</h2>
-          <label class="field_label"
-            >Job title *<input
-              class="field_input"
-              list="job_designations"
-              required
-              maxlength="120"
-              bind:value={form.title}
-            /><datalist id="job_designations"
-              >{#each $designation_terms as term}<option value={term.name} />{/each}</datalist
-            ></label
+          <div class="field_label"
+            >Job title *<Predictive_input label="Job title" required bind:value={form.title} options={$designation_terms.map((t) => t.name)} /></div
           ><label class="field_label"
             >Required skills *
             <div class="inline_fields">
-              <input
-                class="field_input"
-                list="job_skills"
-                bind:value={skill_text}
-                on:keydown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    add_skill();
-                  }
-                }}
-                placeholder="Type a skill"
-              /><button
+<Predictive_input label="Required skill" bind:value={skill_text} options={$skill_terms.map((t) => t.name)} on:submit={add_skill} /><button
                 type="button"
                 class="button button_outline"
                 on:click={add_skill}>Add</button
               >
-            </div>
-            <datalist id="job_skills"
-              >{#each skill_options as skill}<option
-                  value={skill}
-                />{/each}</datalist
-            ></label
+            </div></label
           >
           <div class="filter_chips">
             {#each form.skills as skill}<button
@@ -367,6 +351,7 @@
               bind:value={form.min_experience}
             /></label
           >
+          <label class="field_label">Number of vacancies *<input class="field_input" type="number" min="1" max="100000" step="1" required bind:value={form.vacancies} /></label>
           <fieldset>
             <legend>Eligible work locations *</legend><Location_search
               label=""
@@ -425,15 +410,7 @@
                 bind:value={form.relocation}
                 >{#each relocation_options as option}<option>{option}</option>{/each}</select
               ></label
-            ><label class="field_label"
-              >Interview stages · one per line<textarea
-                class="field_input"
-                rows="4"
-                maxlength="2000"
-                placeholder={"HR screen\nTechnical round\nPanel interview"}
-                bind:value={stages}
-              ></textarea><small>{stage_list.length} rounds</small></label
-            >
+            ><div class="full_width"><Interview_editor bind:stages={form.interview_stages} /></div>
           </div>
         </section>
         <section class="workspace_panel">
@@ -454,7 +431,7 @@
                 placeholder="https://"
                 bind:value={form.external_url}
               /></label
-            >{/if}<Markdown_editor bind:value={form.description} />
+            >{/if}<div class="workspace_actions"><button type="button" class="text_link" on:click={() => { if (!form.description.trim() || confirm("Replace the current description with the blank template?")) form.description = description_template; }}>Use description template</button><button type="button" class="text_link" on:click={() => { if (confirm("Clear the job description?")) form.description = ""; }}>Clear description</button></div><Markdown_editor bind:value={form.description} />
         </section>
       </div>
       <aside class="workspace_stack">
@@ -506,7 +483,7 @@
     </form>{/if}
 </main>
 {#if confirming}<Modal title={variant.title} on:close={() => (confirming = false)}
-    ><div class="workspace_hint">
+    ><Job_preview {form} company={chosen_company} location_label={$location_label} /><div class="workspace_hint">
       <h3>{form.title}</h3>
       <p>{variant.body}</p>
       {#if !editing_id && form.tier === "Premium"}<p>

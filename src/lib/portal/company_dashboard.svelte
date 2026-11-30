@@ -1,4 +1,8 @@
 <script>
+  import Claim_details from "./claim_details.svelte";
+  import Workforce_analytics from "./workforce_analytics.svelte";
+  import { employment_signature, employment_status } from "./review_rules.js";
+  let claim_open = null;
   import { keep_active_visible } from "$lib/portal/keep_active_visible.js";
   import { page } from "$app/stores";
   import { goto } from "$app/navigation";
@@ -41,6 +45,7 @@
       return;
     }
     company = found.data;
+    if (company.viewer_role === "hr" && section === "employees") { access = "hr"; stats = {}; return; }
     if (company.viewer_role !== "admin") {
       access = "denied";
       return;
@@ -53,7 +58,7 @@
     stats = overview.data;
     access = "admin";
   }
-  $: if (access === "admin" && section === "employees") load_members(member_status);
+  $: if (["admin", "hr"].includes(access) && section === "employees") load_members(member_status);
   // Live wallet (company admins): the overview shows the last 5 transactions
   // (manual mini ledger), the wallet tab pages through all of them.
   let wallet = null; // { balance_paise, entries, page, total }
@@ -129,13 +134,14 @@
     await Promise.all([load_members(member_status), refresh_stats()]);
   }
   async function refresh_stats() {
+    if (access !== "admin") return;
     const overview = await companies_api.dashboard(company.slug);
     if (overview.ok) stats = overview.data;
   }
   async function decide(member, approve) {
     const result = await companies_api.decide(company.slug, member.user_id, approve);
     if (!result.ok) return toast(result.error);
-    after_change(approve ? `${member.name} is now part of your team.` : "Request declined.");
+    after_change(approve ? `${member.name}’s employment claim was approved.` : "Request declined.");
   }
   async function save_role() {
     const result = await companies_api.set_role(company.slug, editing_member.user_id, role);
@@ -167,20 +173,26 @@
     toast(`You have left ${company.name}.`);
     goto("/companies");
   }
+  let workforce_records = [];
+  let workforce_loading = false;
+  let workforce_error = "";
+  $: if (access === "admin" && ["analytics", "hierarchy"].includes(section)) load_workforce();
+  async function load_workforce() {
+    workforce_loading = true;
+    const results = await Promise.all([companies_api.members(company.slug, "current"), companies_api.members(company.slug, "past")]);
+    workforce_loading = false;
+    workforce_error = results.find((r) => !r.ok)?.error || "";
+    workforce_records = workforce_error ? [] : results.flatMap((r, i) => r.data.map((m) => ({...m, status: i ? "past" : "current"})));
+  }
   // Sample data for the preview sections (wallet, analytics, workforce)
   // until the payments section builds them.
   $: members = $team_members.filter((m) => m.company === $page.params.slug);
-  $: current = members.filter((m) => m.status === "Current");
+  $: current = workforce_records.filter((m) => m.status === "current");
   $: pending = members.filter((m) => m.status === "Pending");
-  $: filtered_members = members.filter(
-    (m) =>
-      m.status === member_tab &&
-      `${m.name} ${m.title}`.toLowerCase().includes(member_query.toLowerCase()),
-  );
   $: company_jobs = $recruitment_jobs.filter(
     (j) => j.company === $page.params.slug,
   );
-  $: admins = current.filter((m) => m.role === "Company Admin");
+  $: admins = current.filter((m) => m.role === "admin");
   $: tabs = [
     ["overview", "Overview", "grid", base],
     ["employees", "Employees", "users", `${base}/employees`],
@@ -432,13 +444,13 @@
                         </div></td
                       ><td data-label="Actions"
                         ><div class="table_cell_value">
-                          {#if member_status === "pending"}<button
+                          {#if member_status === "pending"}<button class="button button_outline button_small" on:click={() => (claim_open = member)}>Review details</button><button
                               class="text_action"
                               on:click={() => decide(member, true)}>Approve</button
                             ><button
                               class="text_action"
                               on:click={() => decide(member, false)}>Decline</button
-                            >{:else if member_status === "current"}<button
+                            >{:else if member_status === "current" && access === "admin"}<button
                               class="text_action"
                               on:click={() => {
                                 editing_member = member;
@@ -554,61 +566,7 @@
             </div>
           </section>
         </div>
-      {:else if section === "analytics"}
-        <div class="workspace_toolbar">
-          <span>Company engagement</span><select
-            aria-label="Analytics period"
-            bind:value={date_range}
-            ><option value="7">Last 7 days</option><option value="30"
-              >Last 30 days</option
-            ></select
-          ><button
-            class="button button_outline"
-            on:click={() =>
-              download_csv(
-                "company-preview-analytics.csv",
-                ["Period", "Views", "Applications"],
-                [
-                  [
-                    "Sample " + date_range + " days",
-                    date_range === "7" ? 482 : 1840,
-                    date_range === "7" ? 36 : 128,
-                  ],
-                ],
-              )}>Export summary ↓</button
-          >
-        </div>
-        <div class="stat_grid">
-          {#each [[date_range === "7" ? "482" : "1,840", "Company views"], [date_range === "7" ? "186" : "723", "Job views"], [date_range === "7" ? "36" : "128", "Applications"], [date_range === "7" ? "18" : "65", "New followers"]] as [value, label]}<div
-              class="stat_card"
-            >
-              <span>{label}</span><strong>{value}</strong><small
-                >Illustrative activity</small
-              >
-            </div>{/each}
-        </div>
-        <section class="workspace_panel">
-          <div class="panel_heading">
-            <h2>A week of new possibilities.</h2>
-            <span class="workspace_badge neutral">Sample company views</span>
-          </div>
-          <div
-            class="workspace_chart"
-            role="img"
-            aria-label="Sample company views: Monday 48, Tuesday 62, Wednesday 51, Thursday 89, Friday 104, Saturday 72, Sunday 56"
-          >
-            {#each [["Mon", 48], ["Tue", 62], ["Wed", 51], ["Thu", 89], ["Fri", 104], ["Sat", 72], ["Sun", 56]] as [day, value]}<div
-              >
-                <strong>{value}</strong><i
-                  style:height={`${(value / 110) * 140}px`}
-                ></i><span>{day}</span>
-              </div>{/each}
-          </div>
-          <p class="work_note">
-            Chart shows a sample week. Period cards illustrate the selected
-            reporting range.
-          </p>
-        </section>
+      {:else if section === "analytics"}<Workforce_analytics records={workforce_records} loading={workforce_loading} error={workforce_error} />
       {:else if section === "hierarchy"}<section class="workspace_panel">
           <div class="panel_heading">
             <h2>People make the difference.</h2>
@@ -628,7 +586,7 @@
             <div class="org_branches">
               {#each [...new Set(current.map((m) => m.department))] as department}<div
                 >
-                  <h3>{department}</h3>
+                  <h3>{department || "Department not specified"}</h3>
                   {#each current.filter((m) => m.department === department) as member}<p
                     >
                       <strong>{member.name}</strong><br />{member.title}
@@ -712,3 +670,5 @@
       </div>
     </form></Modal
   >{/if}
+
+{#if claim_open}<Modal title={`Employment · ${claim_open.name}`} wide on:close={() => (claim_open = null)}><Claim_details member={claim_open} /><div class="form_actions"><button class="button button_outline" on:click={() => (claim_open = null)}>Close</button><button class="button button_dark" on:click={async () => { await decide(claim_open, true); claim_open = null; }}>Approve employment</button></div></Modal>{/if}

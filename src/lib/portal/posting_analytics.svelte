@@ -1,6 +1,7 @@
 <script>
+  import { matching_conversion } from "./review_rules.js";
   let period = 90;
-  const records = [
+  const sample_records = [
     {
       age: 12,
       tier: "Free",
@@ -38,6 +39,7 @@
       matched_applications: 25,
     },
   ];
+  export let records = [];
   $: totals = ["Free", "Premium"].map((tier) =>
     records
       .filter((r) => r.tier === tier && r.age <= period)
@@ -77,10 +79,9 @@
     >
   </div>
   <p class="small_text">
-    Illustrative posting analytics · Public aggregate totals, with no applicant
-    identities.
+    Public aggregate totals, with no applicant identities.
   </p>
-  <div class="posting_analytics_grid">
+  {#if !records.length}<p class="workspace_hint">Posting analytics have not been supplied yet.</p>{:else}<div class="posting_analytics_grid">
     {#each totals as row}<article class:premium={row.tier === "Premium"}>
         <h3>{row.tier} listings</h3>
         <dl>
@@ -105,14 +106,15 @@
             </dd>
           </div>
           {#if row.tier === "Premium"}<div>
-              <dt>Views from 70%+ matches</dt>
+              <dt>Views from above 70% matches</dt>
               <dd>{row.matched_views}</dd>
             </div>
             <div>
-              <dt>Applications with 70%+ match</dt>
+              <dt>Applications with above 70% match</dt>
               <dd>{row.matched_applications}</dd>
+            </div><div class="conversion_metric"><dt>High-match view-to-application conversion</dt><dd>{matching_conversion(row.matched_views, row.matched_applications) === null ? "—" : `${matching_conversion(row.matched_views, row.matched_applications)}%`}</dd>
             </div>{/if}
         </dl>
       </article>{/each}
-  </div>
+  </div>{/if}
 </section>

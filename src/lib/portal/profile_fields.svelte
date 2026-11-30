@@ -209,7 +209,10 @@
         /></label
       >
     </div>
-    <h3>Availability</h3>
+    <h3>Current engagement</h3><div class="form_grid">
+ <label class="field_label">Work mode<select class="field_input" bind:value={draft.current_work_arrangement}><option value="">Not specified</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label>
+ <label class="field_label">Employment type<select class="field_input" bind:value={draft.current_work_type}><option value="">Not currently employed</option>{#each work_types as type}<option>{type}</option>{/each}</select></label>
+ </div><h3>Preferred work mode</h3><label class="field_label">Work mode<select class="field_input" bind:value={draft.work_mode}><option value="">No preference</option><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Remote or hybrid</option></select></label><h3>Availability</h3>
     <div class="form_grid">
       <label class="field_label"
         >Availability<select class="field_input" bind:value={draft.availability}
@@ -327,7 +330,7 @@
             /></label
           >
           <label class="profile_field_check"
-            ><input type="checkbox" bind:checked={experience.current} />I
+            ><input type="checkbox" bind:checked={experience.current} on:change={() => { if (experience.current) experience.end = ""; }} />I
             currently work here</label
           >
           {#if !experience.current}<label class="field_label"

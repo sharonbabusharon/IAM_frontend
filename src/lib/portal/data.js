@@ -457,6 +457,9 @@ export const jobs = job_fixtures.map((job, index) => ({
   apply_clicks: 32 + index,
 }));
 export const default_profile = {
+  engagement_private: false, location_private: false, notice_private: false, employment_private: false,
+  roles_private: false, types_private: false, mode_private: false, locations_private: false, relocation_private: false,
+
   photo: "",
   resume: null,
   skill_groups: [],

@@ -1,4 +1,5 @@
 <script>
+ import Scoped_jobs from "$lib/portal/scoped_jobs.svelte";
   import { keep_active_visible } from "$lib/portal/keep_active_visible.js";
   import { page } from "$app/stores";
   import { followed_companies } from "$lib/portal/workspace_state.js";
@@ -32,17 +33,6 @@
   let results = [];
   let any_jobs = false;
   let loading = false;
-  $: if (browser && company && tab === "jobs") load_jobs(applied_filters, $rates);
-  async function load_jobs(filters, rates) {
-    loading = true;
-    const result = await jobs_api.search({
-      ...to_criteria(filters, { rates, page_size: 50 }),
-      company: company.slug,
-    });
-    loading = false;
-    results = result.ok ? result.data.jobs.map((j) => to_card(j, $location_label)) : [];
-    if (results.length) any_jobs = true;
-  }
   function follow() {
     followed_companies.update((v) =>
       v.includes(company.id)
@@ -108,99 +98,7 @@
           href={`/company/${company.slug}/dashboard`}>Manage company ↗</a
         >{/if}
     </nav>
-    {#if tab === "jobs"}<form
-        class="workspace_toolbar"
-        on:submit|preventDefault={() =>
-          (applied_filters = structuredClone(filters))}
-      >
-        <input
-          aria-label="Search company jobs"
-          placeholder={`Search roles at ${company.name}`}
-          bind:value={filters.query}
-        /><select
-          aria-label="Workplace"
-          value={filters.modes[0] || ""}
-          on:change={(e) =>
-            (filters.modes = e.currentTarget.value
-              ? [e.currentTarget.value]
-              : [])}
-          ><option value="">Any workplace</option><option>Remote</option><option
-            >Hybrid</option
-          ><option>On-site</option></select
-        ><select
-          aria-label="Job type"
-          value={filters.types[0] || ""}
-          on:change={(e) =>
-            (filters.types = e.currentTarget.value
-              ? [e.currentTarget.value]
-              : [])}
-          ><option value="">Any job type</option><option>Full-time</option
-          ><option>Part-time</option><option>Contract</option><option
-            >Internship</option
-          ></select
-        ><select aria-label="Sort company jobs" bind:value={filters.sort}
-          ><option value="newest">Most recent</option><option value="salary"
-            >Highest salary</option
-          ></select
-        ><button class="button button_dark">Search</button>
-        <details class="company_job_options filter_disclosure">
-          <summary>Location, experience & salary</summary>
-          <div class="form_grid workspace_form">
-            <label class="field_label"
-              >Location<select
-                class="field_input"
-                value={filters.locations[0] || ""}
-                on:change={(e) =>
-                  (filters.locations = e.currentTarget.value
-                    ? [e.currentTarget.value]
-                    : [])}
-                ><option value="">Any office</option
-                >{#each office_cities as id}<option value={id}
-                    >{$location_label(id)}</option
-                  >{/each}</select
-              ></label
-            ><label class="field_label"
-              >Experience (years)<input
-                class="field_input"
-                type="number"
-                min="0"
-                max="99"
-                step="1"
-                bind:value={filters.min_experience}
-              /></label
-            ><label class="field_label"
-              >Currency<select class="field_input" bind:value={filters.currency}
-                >{#each $currency_options as code}<option>{code}</option
-                  >{/each}</select
-              ></label
-            ><label class="field_label"
-              >Minimum annual salary<input
-                class="field_input"
-                type="number"
-                min="0"
-                bind:value={filters.min_salary}
-              /></label
-            >
-          </div>
-          <p class="work_note">Apply these options with Search.</p>
-        </details>
-      </form>
-      <p class="work_note">
-        {loading ? "Loading…" : `Showing ${results.length} open ${results.length === 1 ? "position" : "positions"} at ${company.name}`}
-      </p>
-      {#if results.length}<div class="results_jobs grid_view">
-          {#each results as job}<Job_card {job} />{/each}
-        </div>{:else}<Empty
-          title={any_jobs ? "No open jobs match your selected filters." : `${company.name} is not currently hiring.`}
-          text={any_jobs ? "Try a broader search within this company." : "Check back later for new openings!"}
-          ><button
-            class="button button_outline"
-            on:click={() => {
-              filters = default_filters();
-              applied_filters = default_filters();
-            }}>Clear filters</button
-          ></Empty
-        >{/if}
+    {#if tab === "jobs"}<Scoped_jobs company_id={company.slug} />
     {:else if tab === "team"}<div class="workspace_panel">
         <h2>The people behind {company.name}</h2>
         <Empty

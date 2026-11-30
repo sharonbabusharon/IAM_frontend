@@ -1,4 +1,9 @@
 <script>
+ import Scoped_jobs from "$lib/portal/scoped_jobs.svelte";
+  import Engagement_summary from "$lib/portal/engagement_summary.svelte";
+  import Hidden_value from "$lib/portal/hidden_value.svelte";
+  import { engagement_privacy, field_hidden, profile_completion, employment_signature } from "$lib/portal/review_rules.js";
+
   import { browser } from "$app/environment";
   import Profile_journey from "$lib/portal/profile_journey.svelte";
   import Social_icon from "$lib/portal/social_icon.svelte";
@@ -12,6 +17,7 @@
   import { viewing_currency } from "$lib/portal/state.js";
   import { to_inr } from "$lib/portal/currency.js";
   let analytics_tab = "profile";
+  $: if ($page.url.searchParams.get("analytics") === "jobs") analytics_tab = "jobs";
   let membership_query_seen = false;
   $: if (
     browser &&
@@ -113,7 +119,7 @@
     },
   ];
   $: current_tab = data.visitor
-    ? $page.url.searchParams.get("tab") === "activity" ? "activity" : "overview"
+    ? ["activity", "jobs"].includes($page.url.searchParams.get("tab")) ? $page.url.searchParams.get("tab") : "overview"
     : ["overview", "activity", "preferences", "jobs"].includes(
     $page.url.searchParams.get("tab") ?? "",
   )
@@ -210,7 +216,7 @@
       return;
     }
     profile.set(to_store(result.data));
-    toast("Privacy preference saved.");
+    toast(result.data[key] === value ? "Privacy preference saved." : "This privacy option is not supported by the server yet.");
   }
   async function privacy(key) {
     const result = await profile_api.save({ ...$profile, [key]: !$profile[key] });
@@ -321,11 +327,7 @@
         {public_preview ? "Your public profile." : "Make yourself known."}
       </h1>
     </div>
-    {#if !public_preview}<button
-        class="button button_outline button_small edit_profile_button"
-        on:click={() => edit("profile")}
-        ><Icon name="edit" size={14} />Edit profile</button
-      >{/if}
+
     <button
       class="button button_outline button_small"
       on:click={() => {
@@ -358,11 +360,12 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<section class="profile_identity_card">
+  {:else}<div class="profile_completion"><strong>Profile essentials · {profile_completion($profile)}%</strong><progress max="100" value={profile_completion($profile)} aria-label="Profile completeness"></progress><span>Your current employment status does not affect this score.</span></div><section class="profile_identity_card">
       <div class="profile_cover journey_cover">
         <Profile_journey profile={$profile} {public_preview} />
       </div>
       <div class="profile_identity_body">
+        {#if !public_preview}<button class="icon_button identity_edit" aria-label="Edit profile" on:click={() => edit("profile")}><Icon name="edit" size={18} /></button>{/if}
         <Profile_photo
           {initials}
           readonly={public_preview}
@@ -370,7 +373,7 @@
         />
         <div class="profile_identity_main">
           <div class="profile_name_row">
-            <h2>{$profile.name}</h2>
+            <h2>{$profile.name}</h2>{#if $premium_active && !public_preview}<span class="header_premium">✦ Premium active</span>{/if}
             {#if data.analytics}<a
               class="profile_mini_analytics"
               href={tab_href("activity")}
@@ -391,9 +394,7 @@
                 · {$profile.pronouns}</small
               >{/if}
           </p>
-          {#if $profile.social_links.length}<div class="profile_meta">
-              {#each $profile.social_links as link}<Social_icon {link} />{/each}
-            </div>{/if}
+
           <div class="profile_meta">
             {#if $profile.current_company}<span
                 ><Icon name="building" size={14} />{[
@@ -404,7 +405,7 @@
                   .filter(Boolean)
                   .join(" · ")}</span
               >{/if}{#if $profile.location}<span
-                ><Icon name="location" size={14} />{$profile.location}</span
+                ><Icon name="location" size={14} />{#if field_hidden($profile, "location", public_preview)}<Hidden_value />{:else}{$profile.location}{/if}</span
               >{/if}<span
               ><Icon name="briefcase" size={14} />{$profile.experience} of experience</span
             ><span
@@ -414,12 +415,9 @@
           </div>
         </div>
       </div>
+      <div class="profile_socials"><a class="profile_posting_metric" href={tab_href("jobs")}><strong>{posted_jobs.length} active opportunities</strong><span>Job posting activity ↗</span><small>Available posts</small></a></div>
       <div class="profile_contact_actions">
-        {#if !public_preview && $premium_active}<span class="premium_status"
-            >Premium preview active · until {new Date(
-              $preview_account.premium_until,
-            ).toLocaleDateString()}</span
-          >{/if}
+
         {#if shows("contact_visibility")}<a
             href={`mailto:${$profile.email}`}>{$profile.email}</a
           >{#if $profile.phone}<a href={`tel:${$profile.phone}`}
@@ -429,6 +427,8 @@
             class="text_link"
             on:click={() => (resume_open = true)}>View résumé ↗</button
           >{/if}
+        {#if !shows("contact_visibility")}<Hidden_value label="Contact details hidden by the user" />{/if}
+        {#if !shows("resume_visibility")}<Hidden_value label="Résumé hidden by the user" />{/if}
         <button class="text_link" on:click={share}>Copy profile link</button>
         {#if !visitor && $profile.resume && shows("resume_visibility")}<button
             class="text_link"
@@ -442,14 +442,15 @@
       {#if !public_preview}<p class="profile_link_note">
           Your profile link opens your public profile.
         </p>{/if}
+      {#if $profile.social_links.length}<div class="profile_socials"><span>Socials</span>{#each $profile.social_links as link}<Social_icon {link} />{/each}</div>{/if}
       <div class="profile_navigation">
         <nav aria-label="Profile sections">
           <a href={tab_href("overview")} class:active={current_tab === "overview"}>Overview</a
           ><a href={tab_href("activity")} class:active={current_tab === "activity"}
               >Activity & insights <span class="tab_dot"></span></a
-            >{#if !visitor}<a href={tab_href("jobs")} class:active={current_tab === "jobs"}
+            ><a href={tab_href("jobs")} class:active={current_tab === "jobs"}
               >{public_preview ? "Jobs posted" : "Jobs posted by me"}</a
-            >{/if}{#if !public_preview}<a
+            >{#if !public_preview}<a
               href="/profile?tab=preferences"
               class:active={current_tab === "preferences"}>Preferences</a
             >{/if}
@@ -459,7 +460,7 @@
           >{/if}
       </div>
     </section>
-    <div class="profile_content_grid">
+    <div class="profile_content_grid" class:profile_full_width={current_tab === "activity" || current_tab === "jobs"}>
       <div class="profile_main_content">
         {#if current_tab === "overview"}
           <section class="profile_section">
@@ -573,16 +574,7 @@
                 ? ""
                 : " · Includes your direct-link listings"}.
             </p>
-            <div class="profile_posted_jobs">
-              {#each posted_jobs as job (job.id)}<a class="workspace_hint" href={`/jobs/${job.id}`}>
-                  <strong>{job.title}</strong>
-                  <span class="small_text">
-                    {job.company_name || "Confidential"} · {job.tier === "Free" ? "Direct link only" : job.tier}
-                    · Posted {new Date(job.posted_at).toLocaleDateString("en-IN", { dateStyle: "medium" })}
-                    {#if !public_preview}· {job.views} views · {job.applications} applications{/if}
-                  </span>
-                </a>{:else}<p>No active jobs to show.</p>{/each}
-            </div>
+            <Scoped_jobs poster_id={data.profile.user_id || data.profile.recruiter_id || data.posted_jobs?.[0]?.recruiter_id || ""} />
           </section>
         {:else if current_tab === "activity"}{#if !public_preview}<div class="analytics_tabs">
             <button
@@ -594,7 +586,7 @@
               on:click={() => (analytics_tab = "jobs")}>Job posting</button
             >
           </div>{/if}
-          {#if analytics_tab === "jobs" && !public_preview}<Posting_analytics />{:else}
+          {#if analytics_tab === "jobs" && !public_preview}<Posting_analytics records={data.analytics?.posting_records || []} />{:else}
             <Profile_activity analytics={data.analytics} />
             {#if !public_preview}<section class="profile_section">
                 <div class="profile_section_heading">
@@ -694,6 +686,8 @@
                     >{/each}</select
                 >
               </div>{/each}
+<div class="privacy_preference"><div><strong>Engagement visibility</strong><p>Hidden fields keep their place and show a private placeholder.</p></div></div>
+            {#each engagement_privacy as [key, label, private_key, visibility_key]}<label class="privacy_preference"><span>{label}</span><select class="field_input" aria-label={`${label} visibility`} value={($profile[visibility_key] || "all") === "all" ? "all" : "hidden"} on:change={(e) => set_visibility(visibility_key, e.currentTarget.value === "hidden" && ["expected_salary_visibility", "hourly_rate_visibility"].includes(visibility_key) ? "applied" : e.currentTarget.value)}><option value="all">Visible to everyone</option><option value="hidden">Hidden from visitors</option></select></label>{/each}
             {#each privacy_options as preference}<div
                 class="privacy_preference"
               >
@@ -720,7 +714,8 @@
           </section>
         {/if}
       </div>
-      <aside class="profile_sidebar">
+      {#if current_tab === "overview" || current_tab === "preferences"}<aside class="profile_sidebar">
+        <Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} />
         <section id="profile-background" class="profile_side_card">
           <div class="side_card_heading">
             <h2>Background</h2>
@@ -783,175 +778,8 @@
             </div>
           </div>
         </section>
-        {#if !public_preview}<section class="profile_strength_card">
-            <div>
-              <span class="eyebrow_label">A LITTLE MORE YOU</span><span
-                class="strength_star">✳</span
-              >
-            </div>
-            <h2>Your story is<br />coming together.</h2>
-            <p>
-              The essentials are in place.<br />Keep making this space your own.
-            </p>
-            <div class="strength_bar">
-              <span style:width={`${(completeness / 4) * 100}%`}></span>
-            </div>
-            <div class="strength_caption">
-              <span>Profile essentials</span><strong
-                >{completeness} of 4 complete</strong
-              >
-            </div>
-            <a href="/jobs" class="text_link"
-              >Find your next chapter <Icon name="arrow-right" size={15} /></a
-            >
-          </section>{/if}
-        <section class="profile_side_card">
-          <div class="side_card_heading">
-            <h2>{public_preview ? "Career preferences" : "My next chapter"}</h2>
-            {#if !public_preview}<button
-                class="icon_button"
-                aria-label="Edit career preferences"
-                on:click={() => edit("preferences")}
-                ><Icon name="edit" size={15} /></button
-              >{/if}
-          </div>
-          <label class="preference_currency"
-            >Display currency<select
-              aria-label="Profile display currency"
-              bind:value={$viewing_currency}
-              ><option>INR</option><option>USD</option><option>EUR</option
-              ><option>GBP</option></select
-            ></label
-          ><small class="small_text">Converted at today’s published rates.</small>
-          <dl class="career_preferences">
-            <div>
-              <dt><Icon name="briefcase" size={14} />LOOKING FOR</dt>
-              <dd>{$profile.roles}</dd>
-            </div>
-            <div>
-              <dt><Icon name="laptop" size={14} />WORK ARRANGEMENT</dt>
-              <dd>{$profile.work_mode}</dd>
-            </div>
-            {#if shows("expected_salary_visibility")}<div>
-                <dt><Icon name="money" size={14} />MINIMUM EXPECTED SALARY</dt>
-                <dd>
-                  {format_preference($profile.expected_salary)} / {$profile.expected_salary_period}{#if $profile.expected_salary_visibility !== "all"}<span
-                      class="private_label"
-                      ><Icon name="lock" size={10} />{visibility_labels[$profile.expected_salary_visibility]}</span
-                    >{/if}
-                </dd>
-              </div>{/if}
-            <div>
-              <dt><Icon name="clock" size={14} />READY TO START</dt>
-              <dd>{availability_text($profile)}</dd>
-            </div>
-            <div>
-              <dt>EMPLOYMENT TYPES</dt>
-              <dd>{$profile.work_types.join(", ") || "No preference"}</dd>
-            </div>
-            <div>
-              <dt>PREFERRED LOCATIONS</dt>
-              <dd>
-                {$profile.preferred_locations.map($location_label).join(", ") ||
-                  "No preference"}{$profile.open_to_remote
-                  ? " · Worldwide remote"
-                  : ""}
-              </dd>
-            </div>
-            <div>
-              <dt>RELOCATION</dt>
-              <dd>{$profile.relocation || "No preference"}</dd>
-            </div>
-            <div>
-              <dt>TRAVEL</dt>
-              <dd>{$profile.travel || "No preference"}</dd>
-            </div>
-            {#if shows("current_salary_visibility")}<div>
-                <dt>CURRENT SALARY</dt>
-                <dd>
-                  {$profile.salary_currency}
-                  {$profile.current_salary.toLocaleString()} / {$profile.current_salary_period}{#if !public_preview}<span
-                      class="private_label"
-                      ><Icon name="lock" size={10} />{visibility_labels[$profile.current_salary_visibility]}</span
-                    >{/if}
-                </dd>
-              </div>{/if}
-            {#if shows("hourly_rate_visibility")}<div>
-                <dt>HOURLY GIG RATE</dt>
-                <dd>
-                  {$profile.hourly_rate
-                    ? `${format_preference($profile.hourly_rate)} / hour`
-                    : "Not specified"}
-                </dd>
-              </div>{/if}
-          </dl>
-        </section>
-        {#if (!visitor || $profile.resume) && shows("resume_visibility")}<section
-            class="profile_side_card resume_card"
-          >
-            <div class="side_card_heading">
-              <h2>My résumé</h2>
-              <Icon name="file" size={17} />
-            </div>
-            <div class="resume_document">
-              <span class="resume_file_icon"
-                ><Icon name="file" size={25} /></span
-              >
-              <div>
-                <strong>{$profile.name.split(" ")[0]}’s résumé</strong><span
-                  >{$profile.resume ? resume_details : "No file yet · showing your profile overview"}</span
-                >
-              </div>
-            </div>
-            <button
-              class="button button_outline button_full button_small"
-              on:click={() => (resume_open = true)}
-              >View résumé <Icon name="arrow-up-right" size={14} /></button
-            >{#if !public_preview}<label
-                class="field_label"
-                style="margin-top: 14px"
-                >{$profile.resume ? "Replace résumé" : "Upload résumé"}<input
-                  type="file"
-                  accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                  disabled={resume_busy}
-                  on:change={upload_resume}
-                /><small
-                  >{resume_busy ? "Working…" : "PDF or DOCX · up to 5 MB."}</small
-                ></label
-              >{#if $profile.resume}<button
-                  class="text_link"
-                  disabled={resume_busy}
-                  on:click={remove_resume}>Remove résumé</button
-                >{/if}
-              <p class="resume_privacy">
-                <Icon name="lock" size={11} />{$profile.resume_visibility === "all"
-                  ? "Visible on your public profile"
-                  : "Shared with applications only"}
-              </p>{/if}
-          </section>{/if}
-        {#if shows("contact_visibility")}<section
-            class="profile_side_card contact_card"
-          >
-            <div class="side_card_heading">
-              <h2>The best way to reach me</h2>
-              <Icon name="lock" size={14} />
-            </div>
-            <p><Icon name="mail" size={15} />{$profile.email}</p>
-            <p>{$profile.phone || "Phone not added"}</p>
-            <span
-              >{$profile.contact_visibility === "all"
-                ? "Contact details are visible on the public preview."
-                : "Shared only with recruiters of jobs you apply to."}</span
-            >
-          </section>
-          <div class="profile_quiet_note">
-            <Companion kind="blue" size={88} />
-            <p>
-              A career is a collection of chapters.<br />Make the next one
-              yours.
-            </p>
-          </div>{/if}
-      </aside>
+
+      </aside>{/if}
     </div>{/if}
 </main>
 {#if editing}<Modal
@@ -1031,7 +859,7 @@
           ><Profile_fields
             bind:draft
             section="profile"
-          />{:else if editing === "background"}<Profile_fields
+          /><label class="field_label full_width resume_edit_upload">Upload or replace résumé<input type="file" accept=".pdf,.docx" on:change={upload_resume} /><small>PDF or DOCX · up to 5 MB.</small></label>{:else if editing === "background"}<Profile_fields
             bind:draft
             section="background"
           />{:else if editing === "about"}<label class="field_label full_width"
@@ -1105,7 +933,7 @@
             Download the DOCX to view it in your document editor.
           </p>{/if}
       </div>{:else}<div class="resume_preview">
-        <h2>{$profile.name}</h2>
+        <h2>{$profile.name}</h2>{#if $premium_active && !public_preview}<span class="header_premium">✦ Premium active</span>{/if}
         <p>{$profile.title} · {$profile.location}</p>
         <hr />
         <h3>About</h3>

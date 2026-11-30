@@ -1,10 +1,11 @@
 import adapter from "@sveltejs/adapter-node";
+import vercel_adapter from "@sveltejs/adapter-vercel";
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
   kit: {
     // A Node server (the production compose runs it behind Caddy/Cloudflare).
-    adapter: adapter(),
+    adapter: process.env.VERCEL ? vercel_adapter() : adapter(),
     // Content-Security-Policy. SvelteKit adds a nonce (or hash) to its own
     // inline scripts, so 'unsafe-inline' is only needed for styles (Svelte's
     // style: directives write style attributes).

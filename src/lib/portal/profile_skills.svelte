@@ -1,4 +1,5 @@
 <script>
+  import Predictive_input from "./predictive_input.svelte";
   import Skill_line from "./skill_line.svelte";
   import { profile, toast } from "./state.js";
   import { profile_api, to_store } from "./profile_api.js";
@@ -113,7 +114,7 @@
   <h2>The craft I bring</h2>
   {#if !readonly}<button
       class="button button_outline button_small"
-      on:click={open}>{displayed.length ? "Organise skills" : "Add skills"}</button
+      on:click={open}>{displayed.length ? "Edit skills ✎" : "Add skills"}</button
     >{/if}
 </div>
 {#each displayed as group}<div style="margin-bottom:18px">
@@ -135,149 +136,15 @@
         {#each group.skills as skill}<span>{skill}</span>{/each}
       </div>{/each}</Modal
   >{/if}
-{#if editing}<Modal
-    title="Make your skills your own"
-    wide
-    on:close={() => (editing = false)}
-    ><p class="form_helper">
-      Create groups, then drag skills to order them or move them between groups.
-      Drag a group’s ↕ handle to reorder groups. The arrow buttons do the same
-      from a keyboard. {total}/{max_skills} skills · {groups.length}/{max_groups} groups.
-    </p>
-    <div class="workspace_form">
-      <div class="field_label">
-        Add skills
-        <div class="inline_fields">
-          <div
-            style="position:relative;flex:1"
-            on:focusout={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) picker_open = false;
-            }}
-          >
-            <input
-              class="field_input"
-              aria-label="Search skills"
-              placeholder="Search skills, e.g. Svelte"
-              autocomplete="off"
-              bind:value={query}
-              on:focus={() => (picker_open = true)}
-              on:input={() => (picker_open = true)}
-              on:keydown={on_key}
-            />
-            {#if picker_open && typed}<div
-                class="predictive_options"
-                role="group"
-                aria-label="Matching skills"
-              >
-                {#each matches as term}<button
-                    type="button"
-                    class="text_link"
-                    style="display:block;margin:0;padding:8px 0"
-                    on:click={() => add(term.name)}>{term.name}</button
-                  >{/each}
-                {#if is_new}<button
-                    type="button"
-                    class="text_link"
-                    style="display:block;margin:0;padding:8px 0"
-                    on:click={() => add(typed)}>Add “{typed}” as a new skill</button
-                  ><small>New skills show on your profile right away and are reviewed by our team.</small
-                  >{:else if !matches.length}<p>“{typed}” is already on your profile.</p>{/if}
-              </div>{/if}
-          </div>
-          <select
-            class="field_input"
-            style="width:auto"
-            aria-label="Add skill to group"
-            bind:value={target_group}
-            >{#each groups as group, i}<option value={i}>{group.name}</option
-              >{/each}</select
-          >
-        </div>
-      </div>
-    </div>
-    {#each groups as group, i}<section
-        class="workspace_hint"
-        style="margin-bottom:15px"
-        on:dragover|preventDefault
-        on:drop|preventDefault={() => drop(i)}
-        aria-label={`Skill group ${group.name}`}
-      >
-        <div class="inline_fields">
-          <button
-            class="button button_outline button_small"
-            draggable="true"
-            aria-label={`Drag ${group.name} group`}
-            on:dragstart={() => (dragged = { type: "group", index: i })}
-            >↕</button
-          ><input
-            class="field_input"
-            aria-label={`Group ${i + 1} name`}
-            maxlength="60"
-            bind:value={group.name}
-          /><button
-            class="button button_outline button_small"
-            disabled={i === 0}
-            on:click={() => move_group(i, -1)}
-            aria-label={`Move ${group.name} up`}>↑</button
-          ><button
-            class="button button_outline button_small"
-            disabled={i === groups.length - 1}
-            on:click={() => move_group(i, 1)}
-            aria-label={`Move ${group.name} down`}>↓</button
-          ><button
-            class="button button_outline button_small"
-            aria-label={`Remove ${group.name} group`}
-            on:click={() => remove_group(i)}>×</button
-          >
-        </div>
-        <div class="workspace_list">
-          {#each group.skills as skill, j}<div
-              on:dragover|preventDefault
-              on:drop|preventDefault|stopPropagation={() => drop(i, j)}
-            >
-              <button
-                class="button button_outline button_small"
-                draggable="true"
-                on:dragstart|stopPropagation={() =>
-                  (dragged = { type: "skill", group: i, index: j })}
-                >{skill} ↕</button
-              ><button
-                class="button button_outline button_small"
-                aria-label={`Move ${skill} up`}
-                disabled={j === 0}
-                on:click={() => move_skill(i, j, i, j - 1)}>↑</button
-              ><button
-                class="button button_outline button_small"
-                aria-label={`Move ${skill} down`}
-                disabled={j === group.skills.length - 1}
-                on:click={() => move_skill(i, j, i, j + 2)}>↓</button
-              ><select
-                class="field_input"
-                style="width:auto;margin-left:auto"
-                aria-label={`Move ${skill} to group`}
-                value={i}
-                on:change={(e) =>
-                  move_skill(i, j, Number(e.currentTarget.value))}
-                >{#each groups as option, n}<option value={n}
-                    >{option.name}</option
-                  >{/each}</select
-              ><button
-                class="button button_outline button_small"
-                aria-label={`Remove ${skill}`}
-                on:click={() => {
-                  group.skills = group.skills.filter((_, n) => n !== j);
-                  groups = groups;
-                }}>×</button
-              >
-            </div>{/each}
-        </div>
-        {#if !group.skills.length}<p>Drop a skill here or add one above.</p>{/if}
-      </section>{/each}
-    <div class="form_actions">
-      <button
-        class="button button_outline"
-        disabled={groups.length >= max_groups}
-        on:click={add_group}>Add group +</button
-      ><button class="button button_dark" on:click={save}>Save skills</button>
-    </div>
-  </Modal>{/if}
+{#if editing}<Modal title="Your skills" wide on:close={() => (editing = false)}>
+ <div class="skill_add_row">
+  <div class="field_label">Add a skill<Predictive_input label="Search skills" placeholder="Try Figma or project management" bind:value={query} options={$skill_terms.map((t) => t.name)} on:submit={() => add(query)} /></div>
+  <label class="field_label">Group<select class="field_input" bind:value={target_group}>{#each groups as group, i}<option value={i}>{group.name}</option>{/each}</select></label>
+  <button class="button button_dark" on:click={() => add(query)}>Add skill +</button>
+ </div>
+ {#each groups as group, i}<section class="skill_edit_group">
+  <input class="field_input" aria-label={`Group ${i + 1} name`} maxlength="60" bind:value={group.name} />
+  <div class="editable_skill_chips">{#each group.skills as skill, j}<button class="skill_remove_chip" aria-label={`Remove ${skill}`} on:click={() => {group.skills = group.skills.filter((_, n) => n !== j); groups = [...groups];}}>{skill}<span aria-hidden="true">×</span></button>{:else}<p class="form_helper">Add your first skill above.</p>{/each}</div>
+ </section>{/each}
+ <div class="form_actions"><button class="button button_outline" on:click={add_group}>Add group +</button><button class="button button_dark" on:click={save}>Save skills</button></div>
+ </Modal>{/if}

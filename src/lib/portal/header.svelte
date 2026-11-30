@@ -120,6 +120,7 @@
     </nav>
     <div class="unified_actions">
       <Install_button />
+      {#if $premium_active}<button class="header_premium" on:click={() => membership_open.set(true)}>✦ Premium</button>{/if}
       {#if user || $preview_account.enabled}<button
           class="header_balance"
           on:click={() => membership_open.set(true)}
@@ -143,10 +144,7 @@
           >{user.name || user.email}</a
         ><button class="unified_signin" type="button" on:click={sign_out}
           >Sign out</button
-        >{:else}<a class="unified_signin" href={sign_in_href}>Sign in</a>{/if}<a
-        class="unified_post"
-        href="/recruiter/post-job">Post a job <Icon name="plus" size={16} /></a
-      >
+        >{:else}<a class="unified_signin" href={sign_in_href}>Sign in</a>{/if}
       <button
         class="unified_toggle"
         aria-label={menu_open ? "Close navigation" : "Open navigation"}
