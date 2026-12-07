@@ -1,4 +1,7 @@
 <script>
+  import { company_error } from "./form_rules.js";
+  import { focus_feedback } from "./focus_feedback.js";
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { page } from "$app/stores";
   import { goto } from "$app/navigation";
   import { onMount as on_mount } from "svelte";
@@ -90,11 +93,8 @@
     form = { ...form, [key]: items };
   }
   async function save() {
-    error = "";
-    if (form.headquarters.length !== 1) {
-      error = "Choose one headquarters city.";
-      return;
-    }
+    error = company_error(form);
+    if (error) return;
     const input = {
       name: form.name,
       slug: form.slug,
@@ -157,7 +157,7 @@
     companion="sage"
   />
   {#if !loaded}<p class="workspace_hint {error ? 'warning' : ''}">{error || "Loading company…"}</p>{:else}
-  <form class="workspace_grid workspace_form" on:submit|preventDefault={save}>
+  <form use:validate_form class="workspace_grid workspace_form" on:input={() => (error = "")} on:change={() => (error = "")} on:submit|preventDefault={save}>
     <div class="workspace_stack">
       <section class="workspace_panel">
         <h2>01 / The essentials</h2>
@@ -422,7 +422,7 @@
           Your page goes live as soon as you {editing ? "save" : "create it"}.
           You become its first admin.
         </p>
-        {#if error}<p class="filter_error" role="alert">{error}</p>{/if}<button
+        {#if error}<p class="filter_error" role="alert" tabindex="-1" use:focus_feedback>{error}</p>{/if}<button
           class="button button_dark button_full"
           type="submit"
           disabled={saving}

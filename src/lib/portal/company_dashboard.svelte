@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Claim_details from "./claim_details.svelte";
   import Workforce_analytics from "./workforce_analytics.svelte";
   import { employment_signature, employment_status } from "./review_rules.js";
@@ -104,8 +105,8 @@
     action_error = "";
   }
   async function save_limit() {
-    const value = Math.round(Number(limit_rupees));
-    if (!(value >= 0 && value <= 10000000)) {
+    const value = Number(limit_rupees);
+    if (limit_rupees === "" || limit_rupees == null || !Number.isInteger(value) || !(value >= 0 && value <= 10000000)) {
       action_error = "Enter a limit from ₹0 to ₹1,00,00,000.";
       return;
     }
@@ -606,7 +607,7 @@
 {#if editing_member}<Modal
     title={`Change ${editing_member.name || editing_member.email}’s access`}
     on:close={() => (editing_member = null)}
-    ><form class="workspace_form" on:submit|preventDefault={save_role}>
+    ><form use:validate_form class="workspace_form" on:submit|preventDefault={save_role}>
       <label class="field_label"
         >Access role<select class="field_input" bind:value={role}
           >{#each Object.entries(role_labels) as [value, label]}<option {value}
@@ -651,7 +652,7 @@
     </div></Modal
   >{/if}
 {#if limit_member}<Modal title={`Spending limit for ${limit_member.name}`} on:close={() => (limit_member = null)}
-    ><form class="workspace_form" on:submit|preventDefault={save_limit}>
+    ><form use:validate_form class="workspace_form" on:submit|preventDefault={save_limit}>
       <label class="field_label"
         >Limit type<select class="field_input" bind:value={limit_cap}
           ><option value="monthly">Monthly cap (resets on the 1st)</option><option value="total">Total limit</option></select

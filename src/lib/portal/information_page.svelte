@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { focus_feedback } from "./focus_feedback.js";
   import Heading from "./page_heading.svelte";
   import Companion from "./companion.svelte";
@@ -224,7 +225,7 @@
               class="button button_outline"
               on:click={() => (submitted = false)}>Back to message</button
             >
-          </div>{:else}<form
+          </div>{:else}<form use:validate_form
             class="workspace_form"
             on:submit|preventDefault={() => (submitted = true)}
           >
@@ -258,7 +259,6 @@
                   class="field_input"
                   rows="7"
                   required
-                  minlength="10"
                   maxlength="3000"
                   bind:value={message}
                 ></textarea></label

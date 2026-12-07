@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Job_view from "$lib/portal/job_view.svelte";
   import { goto, invalidateAll as invalidate_all, afterNavigate as after_navigate } from "$app/navigation";
   import { page } from "$app/stores";
@@ -127,7 +128,7 @@
     </div></Modal
   >{/if}
 {#if report_dialog}<Modal title="Help keep things clear." on:close={() => (report_dialog = false)}
-    ><form on:submit|preventDefault={submit_report}>
+    ><form use:validate_form on:submit|preventDefault={submit_report}>
       <p class="modal_description">
         Tell us what needs a closer look. This preview does not submit a report.
       </p>

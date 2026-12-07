@@ -204,6 +204,13 @@ export function filters_to_params(filters) {
   return params;
 }
 export function filter_error(filters) {
+  if (filters.min_salary !== "" && filters.min_salary != null && (!Number.isFinite(Number(filters.min_salary)) || Number(filters.min_salary) < 0))
+    return "Minimum salary must be zero or a positive amount.";
+  for (const key of ["min_experience", "max_experience"]) {
+    const value = filters[key];
+    if (value !== "" && value != null && (!Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > 99))
+      return "Experience must be a whole number between 0 and 99.";
+  }
   if (
     filters.max_experience !== "" &&
     filters.max_experience != null &&

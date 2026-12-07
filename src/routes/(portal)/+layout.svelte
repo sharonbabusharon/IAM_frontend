@@ -10,6 +10,7 @@
   import "$lib/portal/recruiter_first.css";
   import "$lib/portal/applicants_workspace.css";
   import "$lib/portal/mobile_workflows.css";
+  import "$lib/portal/form_validation.css";
   import Membership_panel from "$lib/portal/membership_panel.svelte";
   import {
     hydrate_membership,

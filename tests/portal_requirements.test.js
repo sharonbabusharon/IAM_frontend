@@ -381,3 +381,12 @@ test("salary labels never include a legacy minimum", () => {
     assert.equal(converted_salary({ ...job, salary_max: null }, currency), "Competitive");
   }
 });
+
+
+test("optional search numbers may be blank but cannot be negative or non-finite", () => {
+  assert.equal(filter_error({ ...default_filters(), min_salary: "", min_experience: "" }), "");
+  for (const min_salary of [-1, Infinity, "invalid"])
+    assert.match(filter_error({ ...default_filters(), min_salary }), /salary/);
+  for (const min_experience of [-1, 1.5, 100])
+    assert.match(filter_error({ ...default_filters(), min_experience }), /Experience/);
+});

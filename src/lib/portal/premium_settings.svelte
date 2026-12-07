@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { membership_settings, load_platform_settings } from "./membership_state.js";
   import { premium_filter_options } from "./membership_rules.js";
   import { toast } from "./state.js";
@@ -38,7 +39,7 @@
     Free applications per day is live for every user. Prices and premium
     filters are still a preview for this browser until billing is connected.
   </p>
-  <form class="membership_form" on:submit|preventDefault={save}>
+  <form use:validate_form class="membership_form" on:submit|preventDefault={save}>
     <div class="form_grid">
       {#each [["daily_free", "Free applications per day"], ["day_price", "Price per day"], ["month_price", "Price per 30 days"], ["credit_price", "Price of one credit"]] as [key, label]}<label
           class="field_label"

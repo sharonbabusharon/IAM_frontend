@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Designation_picker from "$lib/portal/designation_picker.svelte";
   import Location_search from "$lib/portal/location_search.svelte";
 
@@ -258,7 +259,7 @@
             >
           </div>
         </div>
-        <form class="refresh_search" on:submit|preventDefault={search}>
+        <form use:validate_form class="refresh_search" on:submit|preventDefault={search}>
           <div class="search_heading">
             <div class="search_type_switch" aria-label="Search for">
               <button

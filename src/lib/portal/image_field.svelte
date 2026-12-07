@@ -20,7 +20,7 @@
     if (!file) return;
     if (
       !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
-      file.size > max_mb * 1024 * 1024
+      file.size === 0 || file.size > max_mb * 1024 * 1024
     ) {
       error = `Choose a JPG, PNG or WebP under ${max_mb} MB.`;
       return;

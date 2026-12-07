@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { invalidateAll as invalidate_all } from "$app/navigation";
   import { focus_feedback } from "$lib/portal/focus_feedback.js";
   import { jobs_api } from "$lib/portal/jobs_api.js";
@@ -106,7 +107,7 @@
       title="This role takes applications on the employer’s site."
       text="Open the role and use “Apply on the company’s site”."
       ><a class="button button_dark" href={`/jobs/${job.id}`}>Back to the role</a></Empty
-    >{:else}<form class="workspace_grid workspace_form" on:submit|preventDefault={submit}>
+    >{:else}<form use:validate_form class="workspace_grid workspace_form" on:submit|preventDefault={submit}>
       <section class="workspace_panel">
         <h2>What the hiring team will see</h2>
         <p class="form_helper">

@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Designation_picker from "$lib/portal/designation_picker.svelte";
   import Location_search from "$lib/portal/location_search.svelte";
   import { allowed_filters } from "$lib/portal/membership_rules.js";
@@ -269,7 +270,7 @@
           ><span class="discovery_spark">✳</span>
         </div>
       </div>
-      <form class="results_search" on:submit|preventDefault={sync}>
+      <form use:validate_form class="results_search" on:submit|preventDefault={sync}>
         <Designation_picker
           bind:selected={filters.designations}
           bind:query={filters.query}
@@ -301,7 +302,7 @@
         <h2>Make it yours</h2>
         <button on:click={clear}>Reset all</button>
       </div>
-      <form on:submit|preventDefault={sync}>
+      <form use:validate_form on:submit|preventDefault={sync}>
         <Filter_panel bind:filters />
         <div class="filter_submit">
           <button type="submit" class="button button_dark button_full"
@@ -499,7 +500,7 @@
 {#if show_filters}<Modal
     title="Make your search yours"
     on:close={() => (show_filters = false)}
-    ><form on:submit|preventDefault={sync}>
+    ><form use:validate_form on:submit|preventDefault={sync}>
       <Filter_panel bind:filters scope="mobile" />
       <div class="drawer_footer">
         <button type="button" class="button button_outline" on:click={clear}
@@ -513,7 +514,7 @@
 {#if save_dialog}<Modal
     title="A search worth keeping"
     on:close={() => (save_dialog = false)}
-    ><form on:submit|preventDefault={save_search}>
+    ><form use:validate_form on:submit|preventDefault={save_search}>
       <p class="modal_description">
         Save these filters so you can pick up where you left off.
       </p>

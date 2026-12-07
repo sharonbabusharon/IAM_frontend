@@ -1,4 +1,6 @@
 <script>
+  import { focus_feedback } from "$lib/portal/focus_feedback.js";
+  import { validate_form } from "$lib/portal/validate_form.js";
  import Profile_snapshot from "$lib/portal/profile_snapshot.svelte";
  import Scoped_jobs from "$lib/portal/scoped_jobs.svelte";
   import Engagement_summary from "$lib/portal/engagement_summary.svelte";
@@ -85,6 +87,7 @@
   // The server's copy is the truth; the store feeds the profile components.
   $: profile.set(to_store(data.profile));
   let editing = "";
+  let save_error = "";
   let resume_busy = false;
   let draft = to_store(data.profile);
   let saving = false;
@@ -155,6 +158,7 @@
   // The old notice select set only the filter bucket: start the number + unit from it.
   const bucket_days = { Immediate: 0, "15 days": 15, "30 days": 30, "45 days": 45, "60 days": 60, "90 days": 90, "More than 90 days": 120 };
   function edit(section) {
+    save_error = "";
     draft = structuredClone($profile);
     if (!draft.notice_unit)
       [draft.notice_unit, draft.notice_value] = ["days", bucket_days[draft.notice] ?? 30];
@@ -162,9 +166,10 @@
     editing = section;
   }
   async function save() {
+    save_error = "";
     if (saving) return;
-    if (!draft.name.trim() || !draft.title.trim()) {
-      toast("Add your name and professional title before saving.");
+    if (editing === "profile" && (!draft.name.trim() || !draft.title.trim())) {
+      save_error = "Add your name and professional title before saving.";
       return;
     }
     if (editing === "preferences")
@@ -185,16 +190,16 @@
             .filter(Boolean),
         ),
       ]);
-    const error = profile_error(draft);
+    const error = profile_error(draft, editing);
     if (error) {
-      toast(error);
+      save_error = error;
       return;
     }
     saving = true;
     const result = await profile_api.save(draft);
     saving = false;
     if (!result.ok) {
-      toast(result.error);
+      save_error = result.error;
       return;
     }
     // Editing a verified experience sends it back to the company for review.
@@ -706,7 +711,8 @@
           ? "Make room for what’s next."
           : "Make this space yours."}
     on:close={() => (editing = "")}
-    ><form on:submit|preventDefault={save}>
+    ><form use:validate_form on:input={() => (save_error = "")} on:change={() => (save_error = "")} on:submit|preventDefault={save}>
+      {#if save_error}<p class="filter_error" role="alert" tabindex="-1" use:focus_feedback>{save_error}</p>{/if}
       <div class="form_grid">
         {#if editing === "profile"}<label class="field_label"
             >Full name<input

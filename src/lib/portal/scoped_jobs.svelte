@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
  import { browser } from "$app/environment";
  import { default_filters } from "./search.js";
  import Filter_panel from "./filter_panel.svelte";
@@ -45,7 +46,7 @@
  function reset() { filters = default_filters(); search(); }
 </script>
 <div class="scoped_jobs">
- <form class="scoped_search" on:submit|preventDefault={search}>
+ <form use:validate_form class="scoped_search" on:submit|preventDefault={search}>
   <div class="scoped_search_fields"><Designation_picker bind:selected={filters.designations} bind:query={filters.query} /><Location_search bind:selected={filters.locations} bind:worldwide={filters.worldwide} bind:query={filters.location} /></div>
   <div class="scoped_search_actions"><button type="button" class="button button_outline button_small" aria-expanded={show_filters} on:click={() => (show_filters = !show_filters)}>Filters {show_filters ? "−" : "+"}</button><label class="field_label"><span class="sr_only">Sort jobs</span><select class="field_input" bind:value={filters.sort}><option value="newest">Newest first</option><option value="salary">Highest salary</option><option value="title">Job title</option></select></label><button type="button" class="text_link" on:click={reset}>Reset</button><button class="button button_dark">Search jobs ↗</button></div>
   {#if show_filters}<Filter_panel bind:filters scope="scoped-jobs" />{/if}

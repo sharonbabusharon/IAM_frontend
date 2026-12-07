@@ -1,3 +1,4 @@
+import { profile_form_error } from "./form_rules.js";
 const text = (value) => typeof value === "string";
 const shape = (item, fields) =>
   item && fields.every(([key, type]) => typeof item[key] === type);
@@ -92,63 +93,6 @@ export function restore_profile(stored, defaults) {
   if (next.notice === "Immediately") next.notice = "Immediate";
   return next;
 }
-export function profile_error(profile) {
-  if (
-    ["expected_salary", "current_salary", "hourly_rate"].some(
-      (key) =>
-        profile[key] !== undefined &&
-        (!Number.isFinite(Number(profile[key])) || Number(profile[key]) < 0),
-    )
-  )
-    return "Compensation must be a positive amount or zero.";
-  if (
-    profile.name.trim().length < 2 ||
-    profile.name.length > 100 ||
-    !profile.title.trim()
-  )
-    return "Add a name between 2 and 100 characters and a professional title.";
-  if (
-    !/^[a-z0-9-]{3,50}$/.test(profile.slug) ||
-    ["admin", "api", "jobs", "profile", "login", "signup", "support"].includes(
-      profile.slug,
-    )
-  )
-    return "Choose a valid, non-reserved profile handle.";
-  if (profile.social_links.some((link) => !/^https?:\/\//i.test(link.url)))
-    return "Social links must start with https:// or http://.";
-  if (
-    profile.experiences.some(
-      (entry) => !entry.current && entry.end < entry.start,
-    )
-  )
-    return "An experience cannot end before it starts.";
-  for (const entry of profile.experiences) {
-    if (!entry.roles?.length) return `Add at least one role at ${entry.company || "each company"}.`;
-    for (const role of entry.roles) {
-      if (!role.title.trim()) return `Give each role at ${entry.company || "this company"} a title.`;
-      if (!role.start || role.start < entry.start)
-        return `Each role at ${entry.company || "this company"} must start within the employment period.`;
-      const end = role.end || (entry.current ? "" : entry.end);
-      if (end && (end < role.start || (!entry.current && end > entry.end)))
-        return `Each role at ${entry.company || "this company"} must end within the employment period.`;
-    }
-  }
-  if (
-    profile.authorizations.some(
-      (entry) => !entry.indefinite && entry.until < entry.from,
-    )
-  )
-    return "Authorization expiry cannot be before its start date.";
-  if (profile.availability === "Serving notice" && !profile.last_working_date)
-    return "Add your last working date.";
-  if (profile.availability === "Available from date" && !profile.available_from)
-    return "Add the date you're available from.";
-  if (
-    profile.notice_unit &&
-    (!Number.isInteger(Number(profile.notice_value)) ||
-      Number(profile.notice_value) < 0 ||
-      Number(profile.notice_value) * { days: 1, weeks: 7, months: 30 }[profile.notice_unit] > 365)
-  )
-    return "A notice period is 0 to 365 days, 52 weeks or 12 months.";
-  return "";
+export function profile_error(profile, section = "all") {
+  return profile_form_error(profile, section, true);
 }

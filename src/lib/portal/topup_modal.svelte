@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   // The wallet top-up modal (manual: header [+], company "Top Up Wallet", and
   // every "balance too low" flow). Mounted once in the portal layout; open it
   // with request_topup({ company_slug?, alert?, need_paise? }).
@@ -27,8 +28,8 @@
   }
   async function pay() {
     error = "";
-    const rupee_amount = Math.round(Number(amount));
-    if (!(rupee_amount >= MIN_TOPUP_INR && rupee_amount <= MAX_TOPUP_INR)) {
+    const rupee_amount = Number(amount);
+    if (!Number.isInteger(rupee_amount) || !(rupee_amount >= MIN_TOPUP_INR && rupee_amount <= MAX_TOPUP_INR)) {
       error = `Enter an amount from ₹${MIN_TOPUP_INR} to ₹5,00,000.`;
       return;
     }
@@ -78,7 +79,7 @@
     </div>
     <div class="form_actions">
       <button class="button button_dark" on:click={() => topup_request.set(null)}>Close</button>
-    </div>{:else}<form class="workspace_form" on:submit|preventDefault={pay}>
+    </div>{:else}<form use:validate_form class="workspace_form" on:submit|preventDefault={pay}>
       {#if request.alert}<p class="workspace_hint" role="status">{request.alert}</p>{/if}
       <label class="field_label"
         >Amount (INR)<input

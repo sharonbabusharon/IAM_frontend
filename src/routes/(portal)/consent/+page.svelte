@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Heading from "$lib/portal/page_heading.svelte";
   import Delete_account from "$lib/portal/delete_account.svelte";
   import { legal_documents } from "$lib/portal/legal_documents.js";
@@ -17,7 +18,7 @@
   />
   {#if data.unavailable}<p class="workspace_hint warning" role="alert">
       The service is unavailable. Try again shortly.
-    </p>{:else}<form method="POST" class="workspace_panel consent_form">
+    </p>{:else}<form use:validate_form method="POST" class="workspace_panel consent_form">
       {#each data.documents as doc}{@const info = legal_documents[doc.doc_id]}<label
           class="profile_field_check"
           ><input type="checkbox" name={`accept_${doc.doc_id}`} required />

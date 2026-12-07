@@ -1,4 +1,6 @@
 <script>
+  import { focus_feedback } from "$lib/portal/focus_feedback.js";
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { location_label } from "$lib/portal/reference.js";
   import Predictive_input from "$lib/portal/predictive_input.svelte";
   import Interview_editor from "$lib/portal/interview_editor.svelte";
@@ -260,9 +262,9 @@
         ><a class="button button_outline" href="/recruiter/jobs">Manage jobs</a>
       </div>
     </section>
-  {:else}<form
+  {:else}<form use:validate_form
       class="workspace_grid workspace_form"
-      on:submit|preventDefault={review}
+      on:input={() => (error = "")} on:change={() => (error = "")} on:submit|preventDefault={review}
     >
       <div class="workspace_stack">
         <section class="workspace_panel">
@@ -472,7 +474,7 @@
               >Review job preview ↗</button
             >
           </div>
-          {#if error}<p class="filter_error" role="alert">{error}</p>{/if}
+          {#if error}<p class="filter_error" role="alert" tabindex="-1" use:focus_feedback>{error}</p>{/if}
           <p class="work_note">
             Drafts are saved to your account. Paid posts are charged when you
             publish: from company credits, or out of pocket by UPI, card or net

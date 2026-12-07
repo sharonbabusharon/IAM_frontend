@@ -1,4 +1,7 @@
 <script>
+  import { project_error } from "./form_rules.js";
+  import { focus_feedback } from "./focus_feedback.js";
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { profile, toast } from "./state.js";
   import { profile_api, to_store } from "./profile_api.js";
   import Modal from "./modal.svelte";
@@ -11,8 +14,10 @@
   let editing = false;
   let saving = false;
   let drafts = [];
+  let error = "";
   $: projects = $profile.projects ?? [];
   function start() {
+    error = "";
     drafts = projects.map((p) => ({ ...p, tag_text: p.tags.join(", ") }));
     if (!drafts.length) add();
     editing = true;
@@ -32,15 +37,13 @@
       url: p.url.trim(),
       tags: [...new Set(tag_text.split(",").map((t) => t.trim()).filter(Boolean))],
     }));
-    if (list.some((p) => !p.title)) return toast("Give each project a title.");
-    if (list.some((p) => p.url && !/^https?:\/\/[^\s/]+/i.test(p.url)))
-      return toast("Project links must start with http:// or https://.");
-    if (list.some((p) => p.tags.length > max_tags))
-      return toast(`Use at most ${max_tags} tags per project.`);
+    error = project_error(list);
+    if (!error && list.some((p) => p.tags.length > max_tags)) error = `Use at most ${max_tags} tags per project.`;
+    if (error) return;
     saving = true;
     const result = await profile_api.save({ ...$profile, projects: list });
     saving = false;
-    if (!result.ok) return toast(result.error);
+    if (!result.ok) { error = result.error; return; }
     profile.set(to_store(result.data));
     editing = false;
     toast("Projects saved.");
@@ -88,7 +91,8 @@
     </div></Modal
   >{/if}
 {#if editing}<Modal title="A few things I’ve made" wide on:close={() => (editing = false)}
-    ><form class="workspace_form" on:submit|preventDefault={save}>
+    ><form use:validate_form class="workspace_form" on:input={() => (error = "")} on:change={() => (error = "")} on:submit|preventDefault={save}>
+      {#if error}<p class="filter_error" role="alert" tabindex="-1" use:focus_feedback>{error}</p>{/if}
       {#each drafts as draft, i}<section class="workspace_hint" style="margin-bottom:15px">
           <div class="inline_fields">
             <strong style="margin-right:auto">Project {i + 1}</strong><button

@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Modal from "./modal.svelte";
   import {
     preview_account,
@@ -57,7 +58,7 @@
     Unlimited applications, advanced matching and a gold profile border for the
     days you need.
   </p>
-  <form on:submit|preventDefault={purchase} class="membership_form">
+  <form use:validate_form on:submit|preventDefault={purchase} class="membership_form">
     <div class="duration_choices">
       {#each [1, 2, 30, 60, 90] as duration}<button
           type="button"
@@ -116,7 +117,7 @@
   <button class="text_link" on:click={() => (top_up = !top_up)}
     >Buy credits · preview</button
   >
-  {#if top_up}<form
+  {#if top_up}<form use:validate_form
       class="membership_form"
       on:submit|preventDefault={() => {
         preview_account.update((a) => ({

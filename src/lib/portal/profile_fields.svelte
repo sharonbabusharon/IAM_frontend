@@ -64,7 +64,7 @@
       <label class="field_label"
         >Phone number<input
           class="field_input"
-          type="tel"
+          type="tel" autocomplete="tel"
           maxlength="30"
           bind:value={draft.phone}
         /></label
@@ -183,7 +183,7 @@
           class="field_input"
           type="number"
           min="0"
-          max="365"
+          max={draft.notice_unit === "months" ? 12 : draft.notice_unit === "weeks" ? 52 : 365}
           step="1"
           bind:value={draft.notice_value}
         /></label

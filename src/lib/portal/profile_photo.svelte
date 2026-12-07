@@ -16,7 +16,7 @@
     if (!file) return;
     if (
       !["image/jpeg", "image/png"].includes(file.type) ||
-      file.size > 1024 * 1024
+      file.size === 0 || file.size > 1024 * 1024
     ) {
       error = "Choose a JPG or PNG under 1 MB.";
       return;

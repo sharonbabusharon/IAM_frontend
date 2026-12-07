@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import { page } from "$app/stores";
   import { goto } from "$app/navigation";
   import { browser } from "$app/environment";
@@ -65,7 +66,7 @@
     description="Get to know the people, purpose and culture behind a company."
     companion="sage"
   />
-  <form class="workspace_toolbar" on:submit|preventDefault={() => search()}>
+  <form use:validate_form class="workspace_toolbar" on:submit|preventDefault={() => search()}>
     <input
       aria-label="Company name"
       placeholder="Company name"

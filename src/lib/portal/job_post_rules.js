@@ -29,6 +29,7 @@ export function job_form_error(form) {
   const stages = interview_steps(form);
   if (stages.length > 20 || stages.some((s) => !s.title?.trim())) return "Give every interview round a name (up to 20 rounds).";
   if (!form.title.trim()) return "Add a job title.";
+  if (form.skills.some((skill) => !skill.trim())) return "Remove empty skills or give each skill a name.";
   if (!form.skills.length || form.skills.length > 15)
     return "Choose between 1 and 15 skills.";
   if (!form.locations.length && !form.worldwide)

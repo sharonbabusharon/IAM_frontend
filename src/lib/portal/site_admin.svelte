@@ -1,4 +1,5 @@
 <script>
+  import { validate_form } from "$lib/portal/validate_form.js";
   import Premium_settings from "./premium_settings.svelte";
   import { onMount as on_mount } from "svelte";
   import { keep_active_visible } from "$lib/portal/keep_active_visible.js";
@@ -366,7 +367,7 @@
             Showing 30 of {shown_currencies.length}. Type a code to find another.
           </p>{/if}
       </section>
-      <form class="workspace_panel workspace_form" on:submit|preventDefault={save_schedule}>
+      <form use:validate_form class="workspace_panel workspace_form" on:submit|preventDefault={save_schedule}>
         <h2>Daily update time</h2>
         {#if settings}<label class="field_label"
             >Run time · IST<input
@@ -401,7 +402,7 @@
     </section>{/if}
 </main>
 {#if merging}<Modal title="Merge term variants" on:close={() => (merging = false)}
-    ><form class="workspace_form" on:submit|preventDefault={complete_merge}>
+    ><form use:validate_form class="workspace_form" on:submit|preventDefault={complete_merge}>
       <p>
         Choose the version to keep. The others become its aliases, so typing
         them later still finds it.
@@ -425,7 +426,7 @@
     </form></Modal
   >{/if}
 {#if deleting}<Modal title="Delete shared term" on:close={() => (deleting = null)}
-    ><form class="workspace_form" on:submit|preventDefault={confirm_delete}>
+    ><form use:validate_form class="workspace_form" on:submit|preventDefault={confirm_delete}>
       <p>
         Delete “{deleting.name}” and its merged variants? It disappears from
         autocomplete; profiles and jobs keep their text.
@@ -440,7 +441,7 @@
     </form></Modal
   >{/if}
 {#if editing}<Modal title="Rename shared term" on:close={() => (editing = null)}
-    ><form class="workspace_form" on:submit|preventDefault={save_edit}>
+    ><form use:validate_form class="workspace_form" on:submit|preventDefault={save_edit}>
       <label class="field_label"
         >Term name<input
           class="field_input"
