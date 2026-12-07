@@ -45,7 +45,7 @@
 <svelte:head
   ><title>{company?.name || "Company not found"} — Referise</title></svelte:head
 >
-<main id="main-content" class="workspace portal_container">
+<main id="main-content" class="workspace portal_container" class:company_section_view={tab !== "overview"}>
   {#if company}<div class="company_cover">
       {#if company.banner_url}<img
           class="company_cover_image"

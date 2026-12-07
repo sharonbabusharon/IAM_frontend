@@ -61,13 +61,17 @@
     applicants_error = result.ok ? "" : result.error;
     applicants = result.ok ? result.data : [];
   }
-  $: shown = applicants.filter((a) =>
+  $: shown = applicants.filter((a) => (!stage || a.stage === stage) &&
     `${a.dossier.name} ${a.dossier.location} ${a.dossier.skills.join(" ")}`
       .toLowerCase()
       .includes(query.toLowerCase()),
   );
+  let stage_pending = new Set();
   async function set_stage(applicant, next) {
+    if (stage_pending.has(applicant.id) || applicant.stage === next) return;
+    stage_pending = new Set([...stage_pending, applicant.id]);
     const result = await jobs_api.set_stage(applicant.id, next);
+    stage_pending = new Set([...stage_pending].filter((id) => id !== applicant.id));
     if (!result.ok) return toast(result.error);
     applicants = applicants.map((a) => (a.id === applicant.id ? result.data : a));
     if (candidate?.id === applicant.id) candidate = result.data;
@@ -114,7 +118,7 @@
   ></svelte:head
 >
 <main id="main-content" class={section === "applicants" ? "applicant_workspace" : "workspace portal_container"}>
-  {#if section === "applicants"}<div class="applicant_topline"><a href="/recruiter">Back to hiring workspace</a></div><header class="applicant_heading"><div><h1>Applicants</h1><p>Skills first. A clear next step for every person.</p></div></header>{:else}
+  {#if section === "applicants"}<div class="applicant_topline"><a href="/recruiter">Back to hiring workspace</a></div><header class="applicant_heading"><div><h1>Applicants</h1></div></header>{:else}
   <Heading
     eyebrow="YOUR HIRING WORKSPACE"
     title={section === "applicants"
@@ -279,25 +283,23 @@
               ></Empty
             >{/if}
         </section>
-      {:else}<div class="workspace_toolbar">
-          <input
+      {:else}<div class="workspace_toolbar applicant_searchbar">
+          <label>Search applicants<input
             aria-label="Search applicants"
             placeholder="Name, location or skill"
             bind:value={query}
-          /><select aria-label="Job" bind:value={selected_job}
+          /></label><label>Job<select aria-label="Job" bind:value={selected_job}
             >{#each live_jobs as job}<option value={job.id}>{job.title}</option
-              >{:else}<option value="">No posted jobs</option>{/each}</select
-          ><select aria-label="Application stage" bind:value={stage}
+              >{:else}<option value="">No posted jobs</option>{/each}</select></label></div>
+        <details class="applicant_refinements"><summary>Filters & sort{stage ? ` · ${stage_labels[stage]}` : ""}{min_match ? ` · ${min_match}%+ match` : ""}{sort !== "recent" ? " · Highest match" : ""}</summary><div class="workspace_toolbar">
+          <label>Stage<select aria-label="Application stage" bind:value={stage}
             ><option value="">All stages</option
             >{#each Object.entries(stage_labels) as [value, label]}<option {value}>{label}</option
-              >{/each}</select
-          ><select aria-label="Minimum skill match" bind:value={min_match}
+              >{/each}</select></label><label>Minimum skill match<select aria-label="Minimum skill match" bind:value={min_match}
             >{#each [[0, "Any match"], [50, "50%+ match"], [70, "70%+ match"]] as [value, label]}<option {value}
                 >{label}</option
-              >{/each}</select
-          ><select aria-label="Sort applicants" bind:value={sort}
-            ><option value="recent">Most recent</option><option value="match">Highest match</option></select
-          ><button
+              >{/each}</select></label><label>Sort<select aria-label="Sort applicants" bind:value={sort}
+            ><option value="recent">Most recent</option><option value="match">Highest match</option></select></label><button
             class="button button_outline"
             disabled={!shown.length}
             on:click={() =>
@@ -318,7 +320,7 @@
                 ]),
               )}>Export CSV ↓</button
           >
-        </div>
+        </div></details>
         {#if applicants_error}<p class="workspace_hint warning">{applicants_error}</p>{/if}
         <section class="workspace_panel">
           <div class="panel_heading">
@@ -327,10 +329,10 @@
           </div>
           {#if shown.length}<div class="applicant_list">
             {#each shown as person (person.id)}<article class="applicant_row">
-              <div class="applicant_person"><button on:click={() => candidate = person}>{person.dossier.name} &nearr;</button><p>{person.match_pct}% skill match</p><div class="applicant_skills">{#each person.dossier.skills.slice(0,4) as skill}<span>{skill}</span>{/each}</div></div>
-              <div class="applicant_experience"><strong>{person.dossier.experience_years} years</strong><span>{person.dossier.location || "Location not shared"}</span></div>
+              <div class="applicant_person"><button aria-label={`Review application from ${person.dossier.name}`} on:click={() => candidate = person}>{person.dossier.name} &nearr;</button><p>{person.match_pct}% skill match</p></div><div class="applicant_skills applicant_row_skills">{#each person.dossier.skills.slice(0,3) as skill}<span>{skill}</span>{/each}{#if person.dossier.skills.length > 3}<button aria-label={`View all skills for ${person.dossier.name}`} on:click={() => candidate = person}>+{person.dossier.skills.length - 3}</button>{/if}</div>
+              <div class="applicant_experience"><strong>{person.dossier.experience_years ?? "Not specified"}{person.dossier.experience_years == null ? "" : " years"}</strong><span>{person.dossier.location || "Location not shared"}</span></div>
               <div class="applicant_availability"><small>Notice period</small><strong>{person.dossier.notice || "Not specified"}</strong></div>
-              <div class="applicant_actions"><select aria-label={`Stage for ${person.dossier.name}`} value={person.stage} on:change={(event) => set_stage(person,event.currentTarget.value)}>{#each Object.entries(stage_labels) as [value,label]}<option {value}>{label}</option>{/each}</select><button on:click={() => candidate = person}>Review application &rarr;</button></div>
+              <div class="applicant_actions"><select aria-label={`Stage for ${person.dossier.name}`} value={person.stage} disabled={stage_pending.has(person.id)} on:change={(event) => { const next = event.currentTarget.value; event.currentTarget.value = person.stage; set_stage(person, next); }}>{#each Object.entries(stage_labels) as [value,label]}<option {value}>{label}</option>{/each}</select><button on:click={() => candidate = person}>Review application &rarr;</button></div>
             </article>{/each}
           </div>{:else if !applicants_loading}<Empty
               title={live_jobs.length ? "No applications in this view." : "Post a job to start receiving applications."}
@@ -342,7 +344,7 @@
     </div>
   </div>
 </main>
-{#if candidate}<Modal title={candidate.dossier.name} wide on:close={() => (candidate = null)}
+{#if candidate}<Modal title={candidate.dossier.name} wide mobile_sheet on:close={() => (candidate = null)}
     ><div class="workspace_grid">
       <div class="candidate_dossier">
         <h3>{candidate.match_pct}% skill match</h3>
@@ -357,10 +359,10 @@
           <div class="matching_skills expanded">
             {#each candidate.unmatched_skills as skill}<span class="missing">{skill}</span>{/each}
           </div>{/if}
-        {#if candidate.dossier.skills.length}<h3 class="dossier_about">All skills</h3>
+        {#if candidate.dossier.skills.length}<details class="experience_details"><summary>All skills ({candidate.dossier.skills.length})</summary>
           <div class="filter_chips">
             {#each candidate.dossier.skills as skill}<span class="workspace_badge">{skill}</span>{/each}
-          </div>{/if}
+          </div></details>{/if}
         {#if candidate.has_resume}<p class="dossier_about">
             <a class="text_action" href={`/recruiter/applications/${candidate.id}/resume`} target="_blank"
               rel="noopener noreferrer">View résumé ↗</a
@@ -385,6 +387,7 @@
       <button class="button button_outline" on:click={() => (candidate = null)}>Close</button
       >{#each ["shortlisted", "contacted", "rejected"].filter((s) => s !== candidate.stage) as next}<button
           class={next === "rejected" ? "button button_outline" : "button button_dark"}
+          disabled={stage_pending.has(candidate.id)}
           on:click={() => set_stage(candidate, next)}
           >{next === "shortlisted" ? "Shortlist" : next === "contacted" ? "Mark contacted" : "Reject"}</button
         >{/each}

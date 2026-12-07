@@ -6,6 +6,7 @@
   import Icon from "./icon.svelte";
   export let title = "";
   export let wide = false;
+  export let mobile_sheet = false;
   const dispatch = create_event_dispatcher();
   let dialog;
   on_mount(() => {
@@ -29,6 +30,7 @@
   bind:this={dialog}
   class="portal_modal"
   class:wide
+  class:mobile_sheet
   aria-label={title}
   on:cancel|preventDefault={() => dispatch("close")}
   on:click={backdrop}

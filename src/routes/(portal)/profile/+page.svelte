@@ -330,8 +330,8 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<section class="profile_identity_card"><Profile_snapshot skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} />
-      <div class="profile_contact_actions">
+  {:else}<section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} />
+      {#if current_tab === "overview"}<div class="profile_contact_actions">
 
         {#if shows("contact_visibility")}<a
             href={`mailto:${$profile.email}`}>{$profile.email}</a
@@ -358,6 +358,7 @@
           Your profile link opens your public profile.
         </p>{/if}
       {#if $profile.social_links.length}<div class="profile_socials"><span>Socials</span>{#each $profile.social_links as link}<Social_icon {link} />{/each}</div>{/if}
+      {/if}
       <div class="profile_navigation">
         <nav aria-label="Profile sections">
           <a href={tab_href("overview")} class:active={current_tab === "overview"}>Overview</a
@@ -375,12 +376,12 @@
           >{/if}
       </div>
     </section>
-    <div class="profile_content_grid" class:profile_full_width={current_tab === "activity" || current_tab === "jobs"}>
+    <div class="profile_content_grid" class:profile_full_width={current_tab !== "overview"}>
       <div class="profile_main_content">
         {#if current_tab === "overview"}
           <section class="profile_section">
             <div class="profile_section_heading">
-              <h2>My journey so far</h2>
+              <h2>Experience</h2>
               <span class="section_label">EXPERIENCE</span
               >{#if !public_preview}<button
                   class="icon_button"
@@ -389,7 +390,6 @@
                   ><Icon name="edit" size={16} /></button
                 >{/if}
             </div>
-            <details class="profile_journey_disclosure"><summary>See career timeline</summary><div class="profile_cover journey_cover"><Profile_journey profile={$profile} {public_preview} /></div></details>
             <div class="experience_timeline">
               {#each $profile.experiences as experience, experience_index}<article
                   id={`experience-${experience_index}`}
@@ -429,12 +429,12 @@
                         </div>
                         {#if role.promoted}<span class="promoted_tag">Promoted</span
                           >{/if}
-                        {#if role.responsibilities}<p class="experience_description">
+                        {#if role.responsibilities || role.achievements.length}<details class="experience_details"><summary>Responsibilities & achievements</summary>{#if role.responsibilities}<p class="experience_description">
                             {role.responsibilities}
                           </p>{/if}
                         {#if role.achievements.length}<ul class="experience_achievements">
                             {#each role.achievements as achievement}<li>{achievement}</li>{/each}
-                          </ul>{/if}
+                          </ul>{/if}</details>{/if}
                       </div>{/each}
                     {#if !public_preview && experience.verification !== "Verified" && experience.verification !== "Pending"}<button
                         class="button button_outline button_small"
@@ -446,6 +446,7 @@
                   </div>
                 </article>{/each}
             </div>
+            <details class="profile_journey_disclosure"><summary>See career timeline</summary><div class="profile_cover journey_cover"><Profile_journey profile={$profile} {public_preview} /></div></details>
           </section>
           <details class="profile_section profile_disclosure"><summary>Current & next engagement</summary><div class="profile_engagement_inline"><Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} /></div></details>
           <details class="profile_section profile_disclosure"><summary>About & aspirations</summary>
@@ -627,7 +628,7 @@
           </section>
         {/if}
       </div>
-      {#if current_tab === "overview" || current_tab === "preferences"}<aside class="profile_sidebar">
+      {#if current_tab === "overview"}<aside class="profile_sidebar">
 
         <section id="profile-background" class="profile_side_card">
           <div class="side_card_heading">
