@@ -150,65 +150,6 @@
         ])}>Add social link</button
     >
   {:else if section === "preferences"}
-    <h3>Compensation</h3>
-    <div class="form_grid">
-      <label class="field_label"
-        >Salary currency<select
-          class="field_input"
-          bind:value={draft.salary_currency}
-          ><option>INR</option><option>USD</option><option>GBP</option><option
-            >EUR</option
-          ></select
-        ></label
-      >
-      <label class="field_label"
-        >Current salary<input
-          class="field_input"
-          type="number"
-          min="0"
-          max="1000000000000"
-          step="1"
-          bind:value={draft.current_salary}
-        /></label
-      >
-      <label class="field_label"
-        >Current salary is paid per<select
-          class="field_input"
-          bind:value={draft.current_salary_period}
-          >{#each salary_periods as period}<option value={period}>{period}</option
-            >{/each}</select
-        ></label
-      >
-      <label class="field_label"
-        >Minimum expected salary<input
-          class="field_input"
-          type="number"
-          min="0"
-          max="1000000000000"
-          step="1"
-          required
-          bind:value={draft.expected_salary}
-        /></label
-      >
-      <label class="field_label"
-        >Expected salary is per<select
-          class="field_input"
-          bind:value={draft.expected_salary_period}
-          >{#each salary_periods as period}<option value={period}>{period}</option
-            >{/each}</select
-        ></label
-      >
-      <label class="field_label"
-        >Hourly rate for gigs · optional<input
-          class="field_input"
-          type="number"
-          min="0"
-          max="1000000"
-          step="0.01"
-          bind:value={draft.hourly_rate}
-        /></label
-      >
-    </div>
     <h3>Current engagement</h3><div class="form_grid">
  <label class="field_label">Work mode<select class="field_input" bind:value={draft.current_work_arrangement}><option value="">Not specified</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label>
  <label class="field_label">Employment type<select class="field_input" bind:value={draft.current_work_type}><option value="">Not currently employed</option>{#each work_types as type}<option>{type}</option>{/each}</select></label>

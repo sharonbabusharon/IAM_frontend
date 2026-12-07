@@ -31,6 +31,7 @@
 
 <div class="filter_panel compact_filters refined_filters" data-scope={scope}>
   {#each [{ key: "modes", title: "Workplace", options: ["Remote", "Hybrid", "On-site"] }, { key: "types", title: "Job type", options: ["Full-time", "Part-time", "Contract", "Gig", "Volunteering", "Advisory", "Others"] }] as group}
+    <details class="filter_disclosure workplace_disclosure" open={group.key !== "modes"}><summary>{group.title}<span>{filters[group.key].length ? filters[group.key].join(", ") : "Any"}</span></summary>
     <fieldset disabled={locked(group.key)}>
       <legend>{group.title}{locked(group.key) ? " · Premium" : ""}</legend>
       <div class="filter_chips">
@@ -43,7 +44,7 @@
             />{option}</label
           >{/each}
       </div>
-    </fieldset>{/each}
+    </fieldset></details>{/each}
   <div class="filter_pair">
     <label class="field_label"
       >Experience (years){locked("min_experience") ? " · Premium" : ""}<input

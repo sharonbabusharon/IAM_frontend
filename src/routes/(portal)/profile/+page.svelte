@@ -1,4 +1,5 @@
 <script>
+ import Profile_snapshot from "$lib/portal/profile_snapshot.svelte";
  import Scoped_jobs from "$lib/portal/scoped_jobs.svelte";
   import Engagement_summary from "$lib/portal/engagement_summary.svelte";
   import Hidden_value from "$lib/portal/hidden_value.svelte";
@@ -315,39 +316,8 @@
     content="Make your experience, skills, and next chapter your own. Manage your Referise profile and privacy preferences."
   />{#if !visitor}<meta name="robots" content="noindex" />{/if}</svelte:head
 >
-<main id="main-content" class="profile_page portal_container">
-  {#if !visitor}<div class="profile_page_intro">
-    <div>
-      <span class="eyebrow_label"
-        >{public_preview
-          ? "A LOOK THROUGH SOMEONE ELSE’S EYES"
-          : "YOUR STORY, IN YOUR WORDS"}</span
-      >
-      <h1>
-        {public_preview ? "Your public profile." : "Make yourself known."}
-      </h1>
-    </div>
-
-    <button
-      class="button button_outline button_small"
-      on:click={() => {
-        goto(public_preview ? "/profile" : "/profile?public=1", {
-          noScroll: true,
-        });
-      }}
-      ><Icon
-        name={public_preview ? "arrow-left" : "eye"}
-        size={15}
-      />{public_preview ? "Back to editing" : "Preview public profile"}</button
-    >
-  </div>{/if}
-  {#if public_preview && !visitor}<div class="public_preview_notice">
-      <Icon name="eye" size={17} /><span
-        >{$profile.visible
-          ? "Public preview. Private salary, contact details, and restricted résumé access are hidden."
-          : "Your profile is private. Other people would see the message below."}</span
-      >
-    </div>{/if}
+<main id="main-content" class="profile_page portal_container recruiter_first">
+  {#if !visitor}<div class="profile_review_bar"><span>{public_preview ? "Public profile preview" : "Your profile"}</span><button class="text_link" on:click={() => goto(public_preview ? "/profile" : "/profile?public=1", { noScroll: true })}>{public_preview ? "Back to editing" : "Preview public profile"}</button></div>{/if}
   {#if public_preview && !$profile.visible}<section
       class="empty_state private_profile"
     >
@@ -360,62 +330,7 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<div class="profile_completion"><strong>Profile essentials · {profile_completion($profile)}%</strong><progress max="100" value={profile_completion($profile)} aria-label="Profile completeness"></progress><span>Your current employment status does not affect this score.</span></div><section class="profile_identity_card">
-      <div class="profile_cover journey_cover">
-        <Profile_journey profile={$profile} {public_preview} />
-      </div>
-      <div class="profile_identity_body">
-        {#if !public_preview}<button class="icon_button identity_edit" aria-label="Edit profile" on:click={() => edit("profile")}><Icon name="edit" size={18} /></button>{/if}
-        <Profile_photo
-          {initials}
-          readonly={public_preview}
-          premium={$premium_active}
-        />
-        <div class="profile_identity_main">
-          <div class="profile_name_row">
-            <h2>{$profile.name}</h2>{#if $premium_active && !public_preview}<span class="header_premium">✦ Premium active</span>{/if}
-            {#if data.analytics}<a
-              class="profile_mini_analytics"
-              href={tab_href("activity")}
-              ><strong>{data.analytics.totals.profile_views} <span>views in the last 7 days</span></strong><svg
-                viewBox="0 0 80 24"
-                aria-hidden="true"
-                ><path
-                  d="M1 22L13 18L25 20L38 11L50 14L63 5L78 2"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                /></svg
-              ><small>Updated daily</small></a
-            >{/if}
-          </div>
-          <p class="profile_title">
-            {$profile.title}{#if $profile.pronouns}<small>
-                · {$profile.pronouns}</small
-              >{/if}
-          </p>
-
-          <div class="profile_meta">
-            {#if $profile.current_company}<span
-                ><Icon name="building" size={14} />{[
-                  $profile.current_company,
-                  $profile.current_work_arrangement,
-                  $profile.current_work_type,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}</span
-              >{/if}{#if $profile.location}<span
-                ><Icon name="location" size={14} />{#if field_hidden($profile, "location", public_preview)}<Hidden_value />{:else}{$profile.location}{/if}</span
-              >{/if}<span
-              ><Icon name="briefcase" size={14} />{$profile.experience} of experience</span
-            ><span
-              ><Icon name="globe" size={14} />{$profile.website ||
-                "Portfolio coming soon"}</span
-            >
-          </div>
-        </div>
-      </div>
-      <div class="profile_socials"><a class="profile_posting_metric" href={tab_href("jobs")}><strong>{posted_jobs.length} active opportunities</strong><span>Job posting activity ↗</span><small>Available posts</small></a></div>
+  {:else}<section class="profile_identity_card"><Profile_snapshot skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} />
       <div class="profile_contact_actions">
 
         {#if shows("contact_visibility")}<a
@@ -465,31 +380,6 @@
         {#if current_tab === "overview"}
           <section class="profile_section">
             <div class="profile_section_heading">
-              <h2>A little about me</h2>
-              {#if !public_preview}<button
-                  class="icon_button"
-                  aria-label="Edit about me"
-                  on:click={() => edit("about")}
-                  ><Icon name="edit" size={16} /></button
-                >{/if}
-            </div>
-            {#if $profile.about_updated}<small class="muted"
-                >Updated {new Date($profile.about_updated).toLocaleDateString(
-                  "en",
-                  { timeZone: "UTC" },
-                )}</small
-              >{/if}
-            <div class="about_text">
-              {#each $profile.about.split("\n\n") as paragraph}<p>
-                  {paragraph}
-                </p>{/each}
-            </div>
-          </section>
-          <section class="profile_section">
-            <Profile_skills readonly={public_preview} />
-          </section>
-          <section class="profile_section">
-            <div class="profile_section_heading">
               <h2>My journey so far</h2>
               <span class="section_label">EXPERIENCE</span
               >{#if !public_preview}<button
@@ -499,6 +389,7 @@
                   ><Icon name="edit" size={16} /></button
                 >{/if}
             </div>
+            <details class="profile_journey_disclosure"><summary>See career timeline</summary><div class="profile_cover journey_cover"><Profile_journey profile={$profile} {public_preview} /></div></details>
             <div class="experience_timeline">
               {#each $profile.experiences as experience, experience_index}<article
                   id={`experience-${experience_index}`}
@@ -555,6 +446,32 @@
                   </div>
                 </article>{/each}
             </div>
+          </section>
+          <details class="profile_section profile_disclosure"><summary>Current & next engagement</summary><div class="profile_engagement_inline"><Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} /></div></details>
+          <details class="profile_section profile_disclosure"><summary>About & aspirations</summary>
+            <div class="profile_section_heading">
+              <h2>A little about me</h2>
+              {#if !public_preview}<button
+                  class="icon_button"
+                  aria-label="Edit about me"
+                  on:click={() => edit("about")}
+                  ><Icon name="edit" size={16} /></button
+                >{/if}
+            </div>
+            {#if $profile.about_updated}<small class="muted"
+                >Updated {new Date($profile.about_updated).toLocaleDateString(
+                  "en",
+                  { timeZone: "UTC" },
+                )}</small
+              >{/if}
+            <div class="about_text">
+              {#each $profile.about.split("\n\n") as paragraph}<p>
+                  {paragraph}
+                </p>{/each}
+            </div>
+          </details>
+          <section id="profile-skills" class="profile_section">
+            <Profile_skills readonly={public_preview} />
           </section>
           <Profile_projects readonly={public_preview} />
         {:else if current_tab === "jobs"}
@@ -643,10 +560,6 @@
                 <dd>{$profile.work_mode}</dd>
               </div>
               <div>
-                <dt>Minimum expected salary</dt>
-                <dd>{format_preference($profile.expected_salary)} / {$profile.expected_salary_period}</dd>
-              </div>
-              <div>
                 <dt>Availability</dt>
                 <dd>{availability_text($profile)}</dd>
               </div>
@@ -665,7 +578,7 @@
               Choose what others can see. Use the public preview to check how
               these preferences change your profile.
             </p>
-            {#each visibility_options as option}<div class="privacy_preference">
+            {#each visibility_options.filter((option) => !["current_salary_visibility", "expected_salary_visibility", "hourly_rate_visibility"].includes(option.key)) as option}<div class="privacy_preference">
                 <div>
                   <strong>{option.title}</strong>
                   <p>
@@ -687,7 +600,7 @@
                 >
               </div>{/each}
 <div class="privacy_preference"><div><strong>Engagement visibility</strong><p>Hidden fields keep their place and show a private placeholder.</p></div></div>
-            {#each engagement_privacy as [key, label, private_key, visibility_key]}<label class="privacy_preference"><span>{label}</span><select class="field_input" aria-label={`${label} visibility`} value={($profile[visibility_key] || "all") === "all" ? "all" : "hidden"} on:change={(e) => set_visibility(visibility_key, e.currentTarget.value === "hidden" && ["expected_salary_visibility", "hourly_rate_visibility"].includes(visibility_key) ? "applied" : e.currentTarget.value)}><option value="all">Visible to everyone</option><option value="hidden">Hidden from visitors</option></select></label>{/each}
+            {#each engagement_privacy.filter(([key]) => !["current_salary", "expected_salary", "hourly_rate"].includes(key)) as [key, label, private_key, visibility_key]}<label class="privacy_preference"><span>{label}</span><select class="field_input" aria-label={`${label} visibility`} value={($profile[visibility_key] || "all") === "all" ? "all" : "hidden"} on:change={(e) => set_visibility(visibility_key, e.currentTarget.value === "hidden" && ["expected_salary_visibility", "hourly_rate_visibility"].includes(visibility_key) ? "applied" : e.currentTarget.value)}><option value="all">Visible to everyone</option><option value="hidden">Hidden from visitors</option></select></label>{/each}
             {#each privacy_options as preference}<div
                 class="privacy_preference"
               >
@@ -715,7 +628,7 @@
         {/if}
       </div>
       {#if current_tab === "overview" || current_tab === "preferences"}<aside class="profile_sidebar">
-        <Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} />
+
         <section id="profile-background" class="profile_side_card">
           <div class="side_card_heading">
             <h2>Background</h2>
@@ -778,7 +691,8 @@
             </div>
           </div>
         </section>
-
+        <section class="profile_side_card profile_personal_card"><div class="side_card_heading"><h2>Behind the experience</h2></div><div class="profile_portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /><div><strong>{$profile.name}</strong><p>{$profile.pronouns || $profile.title}</p></div></div>{#if $profile.website}<p>{$profile.website}</p>{/if}{#if $profile.social_links.length}<div class="profile_socials">{#each $profile.social_links as link}<Social_icon {link} />{/each}</div>{/if}</section>
+        {#if !public_preview}<div class="profile_completion"><strong>Profile essentials: {profile_completion($profile)}%</strong><progress max="100" value={profile_completion($profile)} aria-label="Profile completeness"></progress></div>{/if}
       </aside>{/if}
     </div>{/if}
 </main>

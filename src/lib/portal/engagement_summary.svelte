@@ -20,7 +20,7 @@
     return (Array.isArray(value) ? value.join(" · ") : value) || "Not specified";
   }
 </script>
-{#each [{ title: "Current engagement", rows: engagement_privacy.slice(0, 5) }, { title: "New engagement", rows: engagement_privacy.slice(5) }] as group}
+{#each [{ title: "Current engagement", rows: engagement_privacy.slice(1, 5) }, { title: "New engagement", rows: engagement_privacy.slice(7) }] as group}
   <section class="profile_side_card engagement_card">
     <div class="side_card_heading"><h2>{group.title}</h2>{#if !public_view}<button class="icon_button" aria-label={`Edit ${group.title.toLowerCase()}`} on:click={() => dispatch("edit")}>↗</button>{/if}</div>
     <dl class="career_preferences">

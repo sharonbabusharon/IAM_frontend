@@ -113,7 +113,8 @@
         : "Hiring workspace"} — Referise</title
   ></svelte:head
 >
-<main id="main-content" class="workspace portal_container">
+<main id="main-content" class={section === "applicants" ? "applicant_workspace" : "workspace portal_container"}>
+  {#if section === "applicants"}<div class="applicant_topline"><a href="/recruiter">Back to hiring workspace</a></div><header class="applicant_heading"><div><h1>Applicants</h1><p>Skills first. A clear next step for every person.</p></div></header>{:else}
   <Heading
     eyebrow="YOUR HIRING WORKSPACE"
     title={section === "applicants"
@@ -132,8 +133,9 @@
         ? "Pick up a draft, follow an opening or bring a search to a close."
         : "Keep your roles, applications and next steps moving together."}
   /><Notice text="Jobs and applicants are live. Company wallet links are still a preview." />
+  {/if}
   <div class="workspace_shell">
-    <aside class="workspace_sidenav" use:keep_active_visible={section}>
+    {#if section !== "applicants"}<aside class="workspace_sidenav" use:keep_active_visible={section}>
       <span>HIRING</span
       >{#each [["overview", "Overview", "/recruiter", "grid"], ["jobs", "Manage jobs", "/recruiter/jobs", "briefcase"], ["applicants", "Applicants", "/recruiter/applicants", "users"]] as [key, label, href, icon]}<a
           {href}
@@ -149,7 +151,7 @@
         >{:else if company}<a href={`/company/${company.slug}`}
           ><Icon name="building" size={17} />My company</a
         >{:else}<a href="/company/create"><Icon name="building" size={17} />Create a company</a>{/if}
-    </aside>
+    </aside>{/if}
     <div class="workspace_main">
       {#if section === "overview"}<div class="stat_grid">
           {#each [[live_jobs.filter((j) => j.status === "Active").length, "Active roles"], [drafts.length, "Drafts"], [total_applications, "Applications"], [live_jobs.reduce((n, j) => n + (j.views || 0), 0), "Job views"]] as [value, label], i}<div
@@ -323,56 +325,14 @@
             <h2>{shown.length} {shown.length === 1 ? "person" : "people"} to get to know</h2>
             {#if applicants_loading}<span class="workspace_badge neutral">Loading…</span>{/if}
           </div>
-          {#if shown.length}<div class="workspace_table_wrap">
-              <table class="workspace_table">
-                <thead
-                  ><tr
-                    ><th>Candidate</th><th>Experience / location</th><th>Expected salary</th><th>Notice</th><th
-                      >Stage</th
-                    ><th></th></tr
-                  ></thead
-                ><tbody
-                  >{#each shown as person (person.id)}<tr
-                      ><td data-label="Candidate"
-                        ><div class="table_cell_value">
-                          <div class="person_line">
-                            <span class="person_initials">{initials(person.dossier.name)}</span>
-                            <div>
-                              <strong>{person.dossier.name}</strong><small
-                                >{person.match_pct}% skill match{person.match_pct >= 70 ? " · high fit" : ""}</small
-                              >
-                            </div>
-                          </div>
-                        </div></td
-                      ><td data-label="Experience / location"
-                        ><div class="table_cell_value">
-                          {person.dossier.experience_years} years<small>{person.dossier.location || "—"}</small>
-                        </div></td
-                      ><td data-label="Expected salary"
-                        ><div class="table_cell_value">
-                          {money(person.dossier, person.dossier.expected_salary)}<small>per year</small>
-                        </div></td
-                      ><td data-label="Notice"
-                        ><div class="table_cell_value">{person.dossier.notice || "—"}</div></td
-                      ><td data-label="Stage"
-                        ><div class="table_cell_value">
-                          <select
-                            aria-label={`Stage for ${person.dossier.name}`}
-                            value={person.stage}
-                            on:change={(e) => set_stage(person, e.currentTarget.value)}
-                            >{#each Object.entries(stage_labels) as [value, label]}<option {value}>{label}</option
-                              >{/each}</select
-                          >
-                        </div></td
-                      ><td data-label="Actions"
-                        ><div class="table_cell_value">
-                          <button class="text_action" on:click={() => (candidate = person)}>View dossier ↗</button>
-                        </div></td
-                      ></tr
-                    >{/each}</tbody
-                >
-              </table>
-            </div>{:else if !applicants_loading}<Empty
+          {#if shown.length}<div class="applicant_list">
+            {#each shown as person (person.id)}<article class="applicant_row">
+              <div class="applicant_person"><button on:click={() => candidate = person}>{person.dossier.name} &nearr;</button><p>{person.match_pct}% skill match</p><div class="applicant_skills">{#each person.dossier.skills.slice(0,4) as skill}<span>{skill}</span>{/each}</div></div>
+              <div class="applicant_experience"><strong>{person.dossier.experience_years} years</strong><span>{person.dossier.location || "Location not shared"}</span></div>
+              <div class="applicant_availability"><small>Notice period</small><strong>{person.dossier.notice || "Not specified"}</strong></div>
+              <div class="applicant_actions"><select aria-label={`Stage for ${person.dossier.name}`} value={person.stage} on:change={(event) => set_stage(person,event.currentTarget.value)}>{#each Object.entries(stage_labels) as [value,label]}<option {value}>{label}</option>{/each}</select><button on:click={() => candidate = person}>Review application &rarr;</button></div>
+            </article>{/each}
+          </div>{:else if !applicants_loading}<Empty
               title={live_jobs.length ? "No applications in this view." : "Post a job to start receiving applications."}
               text={live_jobs.length
                 ? "Try another role, stage or match. Applications made on an employer’s own site aren’t listed here."
