@@ -330,7 +330,7 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} />
+  {:else}<section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} >{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
       {#if current_tab === "overview"}<div class="profile_contact_actions">
 
         {#if shows("contact_visibility")}<a
@@ -379,7 +379,7 @@
     <div class="profile_content_grid" class:profile_full_width={current_tab !== "overview"}>
       <div class="profile_main_content">
         {#if current_tab === "overview"}
-          <section class="profile_section">
+          <section id="profile-experience" class="profile_section">
             <div class="profile_section_heading">
               <h2>Experience</h2>
               <span class="section_label">EXPERIENCE</span
@@ -446,7 +446,7 @@
                   </div>
                 </article>{/each}
             </div>
-            <details class="profile_journey_disclosure"><summary>See career timeline</summary><div class="profile_cover journey_cover"><Profile_journey profile={$profile} {public_preview} /></div></details>
+
           </section>
           <details class="profile_section profile_disclosure"><summary>Current & next engagement</summary><div class="profile_engagement_inline"><Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} /></div></details>
           <details class="profile_section profile_disclosure"><summary>About & aspirations</summary>

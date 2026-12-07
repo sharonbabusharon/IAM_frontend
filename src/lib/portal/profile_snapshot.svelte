@@ -30,6 +30,7 @@
     {#if !public_view && !compact}<button class="button button_outline button_small" on:click={() => dispatch("edit")}>Edit profile</button>{/if}
   </div>
   {#if !compact}
+    <slot />
     <div class="snapshot_status"><span class:available={profile.open}>{profile.open ? "Open to opportunities" : "Not actively looking"}</span>{#if !field_hidden(profile, "current_work_type", public_view) && current_role}<span>Currently at <strong>{current_role.company}</strong></span>{/if}</div>
     <div class="snapshot_skills" aria-label="Key skills">{#each skills.slice(0, 4) as skill}<span>{skill}</span>{/each}{#if skills.length > 4}<a href={skills_href}>+{skills.length - 4} skills</a>{/if}</div>
     <dl class="snapshot_facts">{#each facts as [key, label, value]}<div><dt>{label}</dt><dd>{field_hidden(profile, key, public_view) ? "Private" : value || "Not specified"}</dd></div>{/each}</dl>
