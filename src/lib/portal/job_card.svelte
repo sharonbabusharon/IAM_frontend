@@ -134,8 +134,8 @@
           )}</strong><span
           class="salary_note"
           >{target_currency !== job.currency && !job.salary_hidden
-            ? `Posted: ${converted_salary(job, job.currency, $rates)}`
-            : "Annual compensation"}</span
+            ? `Posted maximum: ${converted_salary(job, job.currency, $rates)}`
+            : job.salary_hidden || job.salary_max == null ? "Salary" : "Maximum annual salary"}</span
         >
       </div>
       <span class="job_card_link" aria-hidden="true"

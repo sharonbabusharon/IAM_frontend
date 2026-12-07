@@ -19,7 +19,5 @@ export function converted_salary(job, currency, rates = get(rates_store), hidden
       currency: target,
       maximumFractionDigits: 0,
     }).format(target === job.currency ? amount : to_inr(amount, job.currency, rates) / rates[target]);
-  return job.salary_min == null
-    ? `Up to ${format(job.salary_max)} / year`
-    : `${format(job.salary_min)}–${format(job.salary_max)} / year`;
+  return `Up to ${format(job.salary_max)} / year`;
 }

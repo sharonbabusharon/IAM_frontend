@@ -121,7 +121,7 @@ test("city trees flatten to leaves and radius requires a single city", () => {
     search({ locations: ["1277333"] }),
   );
 });
-test("salary ranges compare INR-normalized values, not currency labels", () => {
+test("minimum salary filters compare job maximums in the same currency", () => {
   const data = [
     {
       ...jobs[0],
@@ -335,10 +335,10 @@ test("shared links keep GeoNames city ids and drop anything else", () => {
     "Bengaluru",
   );
 });
-test("salaries show in the original currency until rates are known", () => {
+test("maximum salaries ignore legacy minimums and convert only with known rates", () => {
   const job = { salary_min: 100, salary_max: 200, currency: "USD", salary_hidden: false };
-  assert.match(converted_salary(job, "JPY", { INR: 1, USD: 85 }), /^\$100–\$200/);
-  assert.match(converted_salary(job, "INR", { INR: 1, USD: 85 }), /₹8,500–₹17,000/);
+  assert.equal(converted_salary(job, "JPY", { INR: 1, USD: 85 }), "Up to $200 / year");
+  assert.equal(converted_salary(job, "INR", { INR: 1, USD: 85 }), "Up to ₹17,000 / year");
 });
 
 test("landing counters come from the stats API, shown rounded down", async () => {
@@ -368,4 +368,16 @@ test("backend calls forward the real client's IP and User-Agent, only inside a r
   });
   assert.deepEqual(inside, { "X-Forwarded-For": "203.0.113.7", "User-Agent": "Mozilla/5.0" });
   assert.deepEqual(await run_with_request({ ip: "", user_agent: "" }, async () => client_headers()), {});
+});
+
+
+test("salary labels never include a legacy minimum", () => {
+  for (const currency of ["INR", "USD", "GBP", "EUR"]) {
+    const job = { salary_min: 80000, salary_max: 100000, currency };
+    const formatted = new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: 0 }).format(job.salary_max);
+    assert.equal(salary(job), `Up to ${formatted} / year`);
+    assert.equal(converted_salary(job, currency), `Up to ${formatted} / year`);
+    assert.equal(salary({ ...job, salary_hidden: true }), "Competitive");
+    assert.equal(converted_salary({ ...job, salary_max: null }, currency), "Competitive");
+  }
 });

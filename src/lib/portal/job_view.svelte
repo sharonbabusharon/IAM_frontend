@@ -56,7 +56,7 @@
     <section class="jd_overview jd_card" aria-labelledby="job-overview-heading">
       <div class="jd_section_heading"><h2 id="job-overview-heading">Role overview & logistics</h2><label class="jd_currency">Currency<select aria-label="View salary in" bind:value={currency}><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label></div>
       <dl class="jd_primary_facts">
-        <div class="jd_salary"><dt>{job.salary_hidden || job.salary_max == null ? "Salary" : "Maximum offered salary"}</dt><dd>{maximum_salary_text || salary_text || "Not specified"}</dd>{#if original_salary && !job.salary_hidden && (currency !== job.currency || job.salary_min != null)}<small>Posted: {original_salary}</small>{/if}{#if rates_note}<small>{rates_note}</small>{/if}</div>
+        <div class="jd_salary"><dt>{job.salary_hidden || job.salary_max == null ? "Salary" : "Maximum offered salary"}</dt><dd>{maximum_salary_text || salary_text || "Not specified"}</dd>{#if original_salary && !job.salary_hidden && currency !== job.currency}<small>Posted maximum: {original_salary}</small>{/if}{#if rates_note}<small>{rates_note}</small>{/if}</div>
         <div><dt>Workplace</dt><dd>{details.mode}</dd><small>{details.location}</small></div>
         <div><dt>Employment</dt><dd>{details.type}</dd></div>
         <div><dt>Experience</dt><dd>{details.experience}</dd></div>

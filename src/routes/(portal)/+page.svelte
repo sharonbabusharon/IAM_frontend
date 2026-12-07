@@ -608,8 +608,8 @@
             >
           </div>
           <div class="salary_art">
-            <span>SAMPLE SALARY RANGE</span><strong
-              >₹28–40<small>LPA</small></strong
+            <span>SAMPLE MAXIMUM SALARY</span><strong
+              >₹40<small>LPA</small></strong
             >
             <div class="salary_track"><span></span><i></i><i></i></div>
             <div class="currency_chips">

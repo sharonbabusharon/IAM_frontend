@@ -65,7 +65,7 @@
       <span>Hybrid · Bengaluru</span><span>Full-time</span>
     </div>
     <div class="opportunity_salary">
-      <strong>₹28–40 LPA</strong><span
+      <strong>Up to ₹40 LPA</strong><span
         ><Icon name="shield" size={13} /> Salary upfront</span
       >
     </div>

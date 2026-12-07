@@ -21,8 +21,14 @@ The timeline uses a horizontal connected path on desktop and a compact vertical 
 
 Verified profile disclosures and tab navigation, public contact/resume privacy labels, applicant stage filtering, changing and restoring a sample stage, empty results, and opening/closing the full-screen review panel. No horizontal page overflow on the priority profile/applicant layouts.
 
-Both repositories: `npm run check:portal` (0 errors/warnings), `npm run test:portal` (45 review / 46 integrated tests), and `npm run build` passed. Browser interaction tests used local sample data. Authenticated backend submission and real applicant stage changes were not exercised.
+Both repositories: `npm run check:portal` (0 errors/warnings), `npm run test:portal` (46 review / 47 integrated tests), and `npm run build` passed. Browser interaction tests used local sample data. Authenticated backend submission and real applicant stage changes were not exercised.
 
 ## Question for Sarvesh
 
 What does "Open Graph card for the pro**** tab" refer to: the profile page or another tab (such as Jobs posted)? What information should appear when that link is shared? The current interpretation is the profile page.
+
+## Salary correction
+
+Jobs show one maximum annual salary everywhere, including original-currency notes, cards, job previews and metadata. Legacy minimum amounts are ignored when formatting. Removed salary ranges from sample data and landing illustrations/copy. Posting collects a maximum; filtering accepts a minimum and compares it with the job maximum.
+
+Checked the Frontend Engineer job in INR and USD, original-currency note visibility, mobile cards at 320px, job details at 390px, minimum-salary search results and the posting form. Both production builds and all 93 tests passed. Integrated API-dependent screens still require the backend to be available.

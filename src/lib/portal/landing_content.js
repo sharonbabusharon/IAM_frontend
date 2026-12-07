@@ -76,8 +76,8 @@ export const preview_topics = {
   },
   compensation: {
     title: "Know where you stand.",
-    text: "The compensation design calls for upfront salary bands and equity, daily conversion from an INR baseline to currencies including USD, EUR, GBP, CAD, and JPY, private salary matching, local cost-of-living comparisons, and pre-tax or cross-border contractor breakdowns. Conversion, calculations, and matching are planned services. Current sample roles show their original currencies.",
-    action: "Explore salary ranges",
+    text: "The compensation design calls for the maximum offered salary and equity, daily conversion from an INR baseline to currencies including USD, EUR, GBP, CAD, and JPY, private salary matching, local cost-of-living comparisons, and pre-tax or cross-border contractor breakdowns. Conversion, calculations, and matching are planned services. Current sample roles show their original currencies.",
+    action: "Explore salaries",
     href: "/jobs",
   },
   resources: {

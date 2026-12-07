@@ -101,7 +101,6 @@ const job_fixtures = [
     mode: "Hybrid",
     type: "Full-time",
     level: "Senior",
-    salary_min: 2800000,
     salary_max: 4000000,
     currency: "INR",
     skills: ["Product design", "Figma", "Design systems"],
@@ -122,7 +121,6 @@ const job_fixtures = [
     mode: "Remote",
     type: "Full-time",
     level: "Mid-level",
-    salary_min: 85000,
     salary_max: 115000,
     currency: "USD",
     skills: ["React", "TypeScript", "Accessibility"],
@@ -153,7 +151,6 @@ const job_fixtures = [
     mode: "Hybrid",
     type: "Full-time",
     level: "Mid-level",
-    salary_min: 2400000,
     salary_max: 3600000,
     currency: "INR",
     skills: ["Product strategy", "Research", "Analytics"],
@@ -184,7 +181,6 @@ const job_fixtures = [
     mode: "Remote",
     type: "Contract",
     level: "Mid-level",
-    salary_min: 65000,
     salary_max: 85000,
     currency: "USD",
     skills: ["Brand identity", "Typography", "Illustration"],
@@ -205,7 +201,6 @@ const job_fixtures = [
     mode: "Remote",
     type: "Full-time",
     level: "Senior",
-    salary_min: 3200000,
     salary_max: 4800000,
     currency: "INR",
     skills: ["Go", "PostgreSQL", "APIs"],
@@ -236,7 +231,6 @@ const job_fixtures = [
     mode: "Hybrid",
     type: "Full-time",
     level: "Mid-level",
-    salary_min: 55000,
     salary_max: 72000,
     currency: "GBP",
     skills: ["Python", "SQL", "Data visualization"],
@@ -267,7 +261,6 @@ const job_fixtures = [
     mode: "Hybrid",
     type: "Full-time",
     level: "Mid-level",
-    salary_min: 1800000,
     salary_max: 2600000,
     currency: "INR",
     skills: ["User research", "Usability testing", "Synthesis"],
@@ -288,7 +281,6 @@ const job_fixtures = [
     mode: "Remote",
     type: "Full-time",
     level: "Mid-level",
-    salary_min: 50000,
     salary_max: 68000,
     currency: "GBP",
     skills: ["Content strategy", "SEO", "Analytics"],
@@ -319,7 +311,6 @@ const job_fixtures = [
     mode: "On-site",
     type: "Full-time",
     level: "Entry-level",
-    salary_min: 900000,
     salary_max: 1400000,
     currency: "INR",
     skills: ["Figma", "Interaction design", "Prototyping"],
@@ -345,7 +336,6 @@ const job_fixtures = [
     mode: "Hybrid",
     type: "Part-time",
     level: "Mid-level",
-    salary_min: 40000,
     salary_max: 55000,
     currency: "USD",
     skills: ["Community", "Events", "Writing"],
@@ -376,7 +366,6 @@ const job_fixtures = [
     mode: "Remote",
     type: "Contract",
     level: "Senior",
-    salary_min: 90000,
     salary_max: 120000,
     currency: "USD",
     skills: ["Design systems", "Figma", "Accessibility"],
@@ -397,7 +386,6 @@ const job_fixtures = [
     mode: "Remote",
     type: "Internship",
     level: "Entry-level",
-    salary_min: 360000,
     salary_max: 480000,
     currency: "INR",
     skills: ["Figma", "Prototyping", "Research"],
@@ -569,7 +557,7 @@ export const default_profile = {
     "I’m a product designer who enjoys turning complex problems into simple, thoughtful experiences. Over the past six years, I’ve worked with ambitious teams to build products that feel useful, considered, and human.\n\nI’m especially drawn to early-stage products, design systems, and teams that make room for curiosity. Outside of Figma, you’ll usually find me with a camera or a good book.",
   website: "alexmorgan.design",
   experience: "6 years",
-  expected: "₹28–36 LPA",
+  expected: "₹36 LPA",
   notice: "30 days",
   open: true,
   visible: true,
@@ -591,12 +579,11 @@ export function get_company(id) {
 }
 export function salary(job) {
   if (job.salary_hidden || job.salary_max == null) return "Competitive";
-  // Posted jobs give only a maximum (manual: "Up to [currency] [max]").
-  if (job.salary_min == null)
-    return `Up to ${new Intl.NumberFormat("en", { style: "currency", currency: job.currency, maximumFractionDigits: 0 }).format(job.salary_max)} / year`;
-  if (job.currency === "INR")
-    return `₹${job.salary_min / 100000}–${job.salary_max / 100000} LPA`;
-  return `${job.currency === "USD" ? "$" : "£"}${job.salary_min / 1000}k–${job.salary_max / 1000}k / year`;
+  return `Up to ${new Intl.NumberFormat("en", {
+    style: "currency",
+    currency: job.currency,
+    maximumFractionDigits: 0,
+  }).format(job.salary_max)} / year`;
 }
 export function posted(days) {
   return days === 0 ? "Today" : `${days}d ago`;
