@@ -11,4 +11,4 @@
   $: job = normalise_job_post(form);
   $: poster = { name: $profile.name, title: $profile.title, social_links: $profile.social_links, href: "/profile" };
 </script>
-<Job_view {job} company={job.tier === "Premium" ? company : null} {poster} preview bind:currency {location_label} salary_text={converted_salary(job, currency, $rates)} original_salary={converted_salary(job, job.currency, $rates)} />
+<Job_view {job} company={job.tier === "Premium" ? company : null} {poster} preview bind:currency {location_label} salary_text={converted_salary(job, currency, $rates)} maximum_salary_text={converted_salary({ ...job, salary_min: null }, currency, $rates).replace(/^Up to /, "")} original_salary={converted_salary(job, job.currency, $rates)} />
