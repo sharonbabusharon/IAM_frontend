@@ -7,6 +7,10 @@
   import Modal from "./modal.svelte";
   import { skills as skill_terms } from "./reference.js";
   export let readonly = false;
+  export let mobile = false;
+  let all_open = false;
+  $: mobile_skills = [...new Set(displayed.flatMap(group => group.skills))];
+  $: core_skills = $profile.skill_groups?.length ? ($profile.skill_groups.find(group => /core/i.test(group.name))?.skills || []) : mobile_skills.slice(0, 2);
   // Mirrors the backend limits (findJobs domain/profiles: MaxSkills, MaxSkillGroups).
   const max_skills = 50;
   const max_groups = 20;
@@ -109,7 +113,11 @@
   }
 </script>
 
-<div class="profile_section_heading">
+{#if mobile}
+<div class="mp_heading"><h2>The craft</h2><span class="mp_skill_count">{mobile_skills.length} skills</span></div>
+<div class="mp_skill_chips">{#each mobile_skills as skill}<span class:core={core_skills.includes(skill)}>{skill}</span>{:else}<p class="mp_body">No skills added yet.</p>{/each}</div>
+<div class="mp_skill_actions">{#if mobile_skills.length}<button on:click={() => all_open = true}>See all {mobile_skills.length}</button>{/if}{#if !readonly}<button on:click={open}>+ Add a skill</button>{/if}</div>
+{:else}<div class="profile_section_heading">
   <h2>Skills</h2>
   {#if !readonly}<button
       class="button button_outline button_small"
@@ -124,6 +132,8 @@
       ? "No skills added yet."
       : "Add the skills you work with and group them the way you’d like to be seen."}
   </p>{/each}
+{/if}
+{#if all_open}<Modal title="The craft" on:close={() => all_open = false}>{#each displayed as group}<section style="margin-bottom:18px"><h3>{group.name}</h3><Skill_line skills={group.skills} always_open /></section>{/each}{#if !readonly}<button class="button button_outline" on:click={() => { all_open = false; open(); }}>Edit skills</button>{/if}</Modal>{/if}
 {#if editing}<Modal title="Your skills" wide on:close={() => (editing = false)}>
  <div class="skill_add_row">
   <div class="field_label">Add a skill<Predictive_input label="Search skills" placeholder="Try Figma or project management" bind:value={query} options={$skill_terms.map((t) => t.name)} on:submit={() => add(query)} /></div>

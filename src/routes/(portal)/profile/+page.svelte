@@ -1,4 +1,6 @@
 <script>
+  import Mobile_profile from "$lib/portal/mobile_profile.svelte";
+  import { posting_conversion } from "$lib/portal/mobile_profile_model.js";
   import { focus_feedback } from "$lib/portal/focus_feedback.js";
   import { validate_form } from "$lib/portal/validate_form.js";
  import Profile_snapshot from "$lib/portal/profile_snapshot.svelte";
@@ -335,7 +337,7 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} ><svelte:fragment slot="portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /></svelte:fragment>{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
+  {:else}<Mobile_profile profile={$profile} public_view={public_preview} premium={$premium_active} {current_tab} contact_visible={shows("contact_visibility")} resume_visible={shows("resume_visibility")} views={data.analytics?.totals?.profile_views ?? null} job_count={posted_jobs.filter(job => !job.status || ['Active', 'active', 'published'].includes(job.status)).length} conversion={public_preview ? null : posting_conversion(data.analytics?.posting_records)} location_label={$location_label} availability={availability_text($profile)} {tab_href} on:edit={(event) => edit(event.detail)} on:verify={(event) => request_verification(event.detail)} on:resume={() => resume_open = true} on:share={share} /><section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} ><svelte:fragment slot="portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /></svelte:fragment>{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
       {#if current_tab === "overview"}<div class="profile_contact_actions">
 
         {#if shows("contact_visibility")}<a
@@ -377,7 +379,7 @@
 
       </div>
     </section>
-    <div class="profile_content_grid" class:profile_full_width={current_tab !== "overview"}>
+    <div class="profile_content_grid" class:legacy_profile_overview={current_tab === "overview"} class:profile_full_width={current_tab !== "overview"}>
       <div class="profile_main_content">
         {#if current_tab === "overview"}
           <section id="profile-experience" class="profile_section">

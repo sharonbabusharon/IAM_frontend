@@ -7,6 +7,18 @@
   import Modal from "./modal.svelte";
   import Icon from "./icon.svelte";
   export let readonly = false;
+  export let mobile = false;
+  let project_track;
+  let active_project = 0;
+  function track_project() {
+    if (!project_track?.firstElementChild) return;
+    active_project = Math.round(project_track.scrollLeft / (project_track.firstElementChild.getBoundingClientRect().width + 12));
+  }
+  function show_project(index) {
+    const width = project_track?.firstElementChild?.getBoundingClientRect().width || 270;
+    project_track?.scrollTo({ left: index * (width + 12), behavior: 'auto' });
+    active_project = index;
+  }
   // Mirrors the backend limits (findJobs domain/profiles: maxListItems, 6 tags).
   const max_projects = 20;
   const max_tags = 6;
@@ -50,7 +62,9 @@
   }
 </script>
 
-{#if projects.length || !readonly}<section class="profile_section">
+{#if mobile}
+{#if projects.length || !readonly}<section class="mp_projects"><div class="mp_heading"><h2>Selected work</h2>{#if !readonly}<button class="mp_text_button" on:click={start}>{projects.length ? 'Edit' : 'Add project'}</button>{/if}</div><p class="mp_subtitle">{projects.length} {projects.length === 1 ? 'project' : 'projects'}{projects.length > 1 ? ' · swipe' : ''}</p><div class="mp_project_track" bind:this={project_track} on:scroll={track_project}>{#each projects as project, index}<button class="mp_project_item" on:click={() => open = project} aria-label={`View project: ${project.title}`}><div class="mp_project_cover"><span>{String(index + 1).padStart(2, '0')}</span></div><div class="mp_project_caption"><h3>{project.title}</h3><p>{project.tags.join(' · ')}</p></div></button>{/each}</div>{#if projects.length > 1}<div class="mp_project_dots" aria-label="Select project">{#each projects as project, index}<button class:active={active_project === index} aria-label={`Show project ${index + 1}: ${project.title}`} aria-current={active_project === index ? 'true' : undefined} on:click={() => show_project(index)}><span></span></button>{/each}</div>{/if}</section>{/if}
+{:else}{#if projects.length || !readonly}<section class="profile_section">
     <div class="profile_section_heading">
       <h2>Projects</h2>
       {#if readonly}<span class="section_label">SELECTED WORK</span>{:else}<button
@@ -76,6 +90,7 @@
         side project.
       </p>{/if}
   </section>{/if}
+{/if}
 {#if open}<Modal title={open.title} wide on:close={() => (open = null)}
     ><div class="case_study">
       <span class="eyebrow_label">SELECTED WORK</span>

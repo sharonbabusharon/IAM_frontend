@@ -145,6 +145,7 @@
         ><button class="unified_signin" type="button" on:click={sign_out}
           >Sign out</button
         >{:else}<a class="unified_signin" href={sign_in_href}>Sign in</a>{/if}
+      {#if $page.url.pathname === "/profile" && $page.url.searchParams.get("public") !== "1"}<a class="mobile_profile_preview" href="/profile?public=1" aria-label="Preview public profile"><Icon name="eye" /></a>{/if}
       <button
         class="unified_toggle"
         aria-label={menu_open ? "Close navigation" : "Open navigation"}

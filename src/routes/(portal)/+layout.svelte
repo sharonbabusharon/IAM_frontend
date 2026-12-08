@@ -12,6 +12,7 @@
   import "$lib/portal/mobile_workflows.css";
   import "$lib/portal/form_validation.css";
   import "$lib/portal/profile_screening.css";
+  import "$lib/portal/mobile_profile.css";
   import Membership_panel from "$lib/portal/membership_panel.svelte";
   import {
     hydrate_membership,
@@ -68,7 +69,7 @@
     type="image/svg+xml"
   /></svelte:head
 >
-<div class="portal" class:cobalt_pages={$page.url.pathname !== "/"}>
+<div class="portal" class:mobile_profile_route={$page.url.pathname === "/profile"} class:cobalt_pages={$page.url.pathname !== "/"}>
   <Header user={data?.user} companies={data?.companies ?? []} />
   {#if $membership_open}<Membership_panel />{/if}
   {#if $topup_request && data.user}<Topup_modal request={$topup_request} />{/if}
