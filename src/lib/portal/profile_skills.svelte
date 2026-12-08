@@ -8,6 +8,7 @@
   import { skills as skill_terms } from "./reference.js";
   export let readonly = false;
   export let mobile = false;
+  export let desktop = false;
   let all_open = false;
   $: mobile_skills = [...new Set(displayed.flatMap(group => group.skills))];
   $: core_skills = $profile.skill_groups?.length ? ($profile.skill_groups.find(group => /core/i.test(group.name))?.skills || []) : mobile_skills.slice(0, 2);
@@ -113,7 +114,7 @@
   }
 </script>
 
-{#if mobile}
+{#if mobile || desktop}
 <div class="mp_heading"><h2>The craft</h2><span class="mp_skill_count">{mobile_skills.length} skills</span></div>
 <div class="mp_skill_chips">{#each mobile_skills as skill}<span class:core={core_skills.includes(skill)}>{skill}</span>{:else}<p class="mp_body">No skills added yet.</p>{/each}</div>
 <div class="mp_skill_actions">{#if mobile_skills.length}<button on:click={() => all_open = true}>See all {mobile_skills.length}</button>{/if}{#if !readonly}<button on:click={open}>+ Add a skill</button>{/if}</div>

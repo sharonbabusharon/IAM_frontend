@@ -13,6 +13,7 @@
   import "$lib/portal/form_validation.css";
   import "$lib/portal/profile_screening.css";
   import "$lib/portal/mobile_profile.css";
+  import "$lib/portal/desktop_profile.css";
   import Membership_panel from "$lib/portal/membership_panel.svelte";
   import {
     hydrate_membership,
