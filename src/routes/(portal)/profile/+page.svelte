@@ -50,8 +50,10 @@
       return;
     }
     share_url = window.location.origin + resume_link($profile.slug);
+    sharing = true;
     try {
       await navigator.clipboard.writeText(share_url);
+      sharing = false;
       toast("Résumé link copied.");
     } catch {
       sharing = true;
@@ -249,8 +251,10 @@
     if (!$profile.saved) return toast("Save your profile first, then share it.");
     if (!$profile.visible) return toast("Your profile is private. Make it public in Preferences to share it.");
     share_url = `${window.location.origin}/profiles/${$profile.slug}`;
+    sharing = true;
     try {
       await navigator.clipboard.writeText(share_url);
+      sharing = false;
       toast("Profile link copied.");
     } catch {
       sharing = true;
