@@ -1,4 +1,5 @@
 <script>
+  import Application_review_nav from "./application_review_nav.svelte";
   import { keep_active_visible } from "$lib/portal/keep_active_visible.js";
   import { page } from "$app/stores";
   import { initials, download_csv } from "./workspace_state.js";
@@ -44,6 +45,9 @@
   let applicants_seq = 0;
   let selected_job = $page.url.searchParams.get("job") || "";
   let candidate = null;
+  let review_queue = [];
+  function open_application(person) { review_queue = [...shown]; candidate = person; }
+  function select_application(id) { candidate = review_queue.find((person) => person.id === id) || candidate; }
   let closing = null;
   $: listed = [...drafts, ...live_jobs].filter(
     (j) =>
@@ -74,13 +78,10 @@
     stage_pending = new Set([...stage_pending].filter((id) => id !== applicant.id));
     if (!result.ok) return toast(result.error);
     applicants = applicants.map((a) => (a.id === applicant.id ? result.data : a));
+    review_queue = review_queue.map((entry) => entry.id === applicant.id ? result.data : entry);
     if (candidate?.id === applicant.id) candidate = result.data;
     toast(`${applicant.dossier.name} moved to ${stage_labels[next]}.`);
   }
-  const money = (d, amount) =>
-    amount
-      ? new Intl.NumberFormat("en", { style: "currency", currency: d.salary_currency || "INR", maximumFractionDigits: 0 }).format(amount)
-      : "—";
   $: total_applications = live_jobs.reduce((n, j) => n + (j.applications || 0), 0);
   async function close_job() {
     const result = await jobs_api.close(closing.id);
@@ -305,7 +306,7 @@
             on:click={() =>
               download_csv(
                 "applicants.csv",
-                ["Name", "Email", "Phone", "Location", "Experience", "Notice", "Expected salary", "Match %", "Stage", "Applied"],
+                ["Name", "Email", "Phone", "Location", "Experience", "Notice", "Match %", "Stage", "Applied"],
                 shown.map((a) => [
                   a.dossier.name,
                   a.dossier.email,
@@ -313,7 +314,6 @@
                   a.dossier.location,
                   a.dossier.experience_years,
                   a.dossier.notice,
-                  money(a.dossier, a.dossier.expected_salary),
                   a.match_pct,
                   stage_labels[a.stage],
                   a.submitted_at.slice(0, 10),
@@ -329,10 +329,10 @@
           </div>
           {#if shown.length}<div class="applicant_list">
             {#each shown as person (person.id)}<article class="applicant_row">
-              <div class="applicant_person"><button aria-label={`Review application from ${person.dossier.name}`} on:click={() => candidate = person}>{person.dossier.name} &nearr;</button><p>{person.match_pct}% skill match</p></div><div class="applicant_skills applicant_row_skills">{#each person.dossier.skills.slice(0,3) as skill}<span>{skill}</span>{/each}{#if person.dossier.skills.length > 3}<button aria-label={`View all skills for ${person.dossier.name}`} on:click={() => candidate = person}>+{person.dossier.skills.length - 3}</button>{/if}</div>
+              <div class="applicant_person"><button aria-label={`Review application from ${person.dossier.name}`} on:click={() => open_application(person)}>{person.dossier.name} &nearr;</button><p>{person.match_pct}% skill match</p></div><div class="applicant_skills applicant_row_skills">{#each person.dossier.skills.slice(0,3) as skill}<span>{skill}</span>{/each}{#if person.dossier.skills.length > 3}<button aria-label={`View all skills for ${person.dossier.name}`} on:click={() => open_application(person)}>+{person.dossier.skills.length - 3}</button>{/if}</div>
               <div class="applicant_experience"><strong>{person.dossier.experience_years ?? "Not specified"}{person.dossier.experience_years == null ? "" : " years"}</strong><span>{person.dossier.location || "Location not shared"}</span></div>
               <div class="applicant_availability"><small>Notice period</small><strong>{person.dossier.notice || "Not specified"}</strong></div>
-              <div class="applicant_actions"><select aria-label={`Stage for ${person.dossier.name}`} value={person.stage} disabled={stage_pending.has(person.id)} on:change={(event) => { const next = event.currentTarget.value; event.currentTarget.value = person.stage; set_stage(person, next); }}>{#each Object.entries(stage_labels) as [value,label]}<option {value}>{label}</option>{/each}</select><button on:click={() => candidate = person}>Review application &rarr;</button></div>
+              <div class="applicant_actions"><select aria-label={`Stage for ${person.dossier.name}`} value={person.stage} disabled={stage_pending.has(person.id)} on:change={(event) => { const next = event.currentTarget.value; event.currentTarget.value = person.stage; set_stage(person, next); }}>{#each Object.entries(stage_labels) as [value,label]}<option {value}>{label}</option>{/each}</select><button on:click={() => open_application(person)}>Review application &rarr;</button></div>
             </article>{/each}
           </div>{:else if !applicants_loading}<Empty
               title={live_jobs.length ? "No applications in this view." : "Post a job to start receiving applications."}
@@ -345,7 +345,7 @@
   </div>
 </main>
 {#if candidate}<Modal title={candidate.dossier.name} wide mobile_sheet on:close={() => (candidate = null)}
-    ><div class="workspace_grid">
+    ><Application_review_nav ids={review_queue.map((person) => person.id)} selected_id={candidate.id} candidate_name={candidate.dossier.name} on:select={(event) => select_application(event.detail)} /><div class="workspace_grid">
       <div class="candidate_dossier">
         <h3>{candidate.match_pct}% skill match</h3>
         <p>
@@ -359,10 +359,10 @@
           <div class="matching_skills expanded">
             {#each candidate.unmatched_skills as skill}<span class="missing">{skill}</span>{/each}
           </div>{/if}
-        {#if candidate.dossier.skills.length}<details class="experience_details"><summary>All skills ({candidate.dossier.skills.length})</summary>
+        {#if candidate.dossier.skills.length}<section class="dossier_skills"><h3>All skills ({candidate.dossier.skills.length})</h3>
           <div class="filter_chips">
             {#each candidate.dossier.skills as skill}<span class="workspace_badge">{skill}</span>{/each}
-          </div></details>{/if}
+          </div></section>{/if}
         {#if candidate.has_resume}<p class="dossier_about">
             <a class="text_action" href={`/recruiter/applications/${candidate.id}/resume`} target="_blank"
               rel="noopener noreferrer">View résumé ↗</a
@@ -377,7 +377,7 @@
         </div>
       </div>
       <dl class="facts_list">
-        {#each [["Applied", new Date(candidate.submitted_at).toLocaleDateString("en-IN", { dateStyle: "medium" })], ["Email", candidate.dossier.email || "—"], ["Phone", candidate.dossier.phone || "—"], ["Notice", candidate.dossier.notice || "—"], ["Expected salary", money(candidate.dossier, candidate.dossier.expected_salary) + " / year"], ["Current salary", candidate.dossier.current_salary == null ? "Kept private" : money(candidate.dossier, candidate.dossier.current_salary) + " / year"], ["Stage", stage_labels[candidate.stage]]] as [label, value]}<div>
+        {#each [["Applied", new Date(candidate.submitted_at).toLocaleDateString("en-IN", { dateStyle: "medium" })], ["Email", candidate.dossier.email || "—"], ["Phone", candidate.dossier.phone || "—"], ["Notice", candidate.dossier.notice || "—"], ["Stage", stage_labels[candidate.stage]]] as [label, value]}<div>
             <dt>{label}</dt>
             <dd>{value}</dd>
           </div>{/each}

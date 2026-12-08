@@ -335,13 +335,13 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} >{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
+  {:else}<section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} ><svelte:fragment slot="portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /></svelte:fragment>{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
       {#if current_tab === "overview"}<div class="profile_contact_actions">
 
         {#if shows("contact_visibility")}<a
-            href={`mailto:${$profile.email}`}>{$profile.email}</a
+            href={`mailto:${$profile.email}`} title={$profile.email}>Email</a
           >{#if $profile.phone}<a href={`tel:${$profile.phone}`}
-              >{$profile.phone}</a
+               title={$profile.phone}>Call</a
             >{/if}{/if}
         {#if (!visitor || $profile.resume) && shows("resume_visibility")}<button
             class="text_link"
@@ -349,7 +349,7 @@
           >{/if}
         {#if !shows("contact_visibility")}<Hidden_value label="Contact details hidden by the user" />{/if}
         {#if !shows("resume_visibility")}<Hidden_value label="Résumé hidden by the user" />{/if}
-        <button class="text_link" on:click={share}>Copy profile link</button>
+        <button class="text_link" on:click={share}>Copy link</button>
         {#if !visitor && $profile.resume && shows("resume_visibility")}<button
             class="text_link"
             on:click={copy_resume}>Copy résumé link</button
@@ -359,10 +359,8 @@
             on:click={() => membership_open.set(true)}>Membership ↗</button
           >{/if}
       </div>
-      {#if !public_preview}<p class="profile_link_note">
-          Your profile link opens your public profile.
-        </p>{/if}
-      {#if $profile.social_links.length}<div class="profile_socials"><span>Socials</span>{#each $profile.social_links as link}<Social_icon {link} />{/each}</div>{/if}
+
+
       {/if}
       <div class="profile_navigation">
         <nav aria-label="Profile sections">
@@ -376,9 +374,7 @@
               class:active={current_tab === "preferences"}>Preferences</a
             >{/if}
         </nav>
-        {#if !public_preview}<button on:click={share}
-            ><Icon name="share" size={14} />Share profile</button
-          >{/if}
+
       </div>
     </section>
     <div class="profile_content_grid" class:profile_full_width={current_tab !== "overview"}>
@@ -434,12 +430,12 @@
                         </div>
                         {#if role.promoted}<span class="promoted_tag">Promoted</span
                           >{/if}
-                        {#if role.responsibilities || role.achievements.length}<details class="experience_details"><summary>Responsibilities & achievements</summary>{#if role.responsibilities}<p class="experience_description">
+                        {#if role.responsibilities || role.achievements.length}<div class="experience_details"><h4 class="experience_detail_heading">Responsibilities & achievements</h4>{#if role.responsibilities}<p class="experience_description">
                             {role.responsibilities}
                           </p>{/if}
                         {#if role.achievements.length}<ul class="experience_achievements">
                             {#each role.achievements as achievement}<li>{achievement}</li>{/each}
-                          </ul>{/if}</details>{/if}
+                          </ul>{/if}</div>{/if}
                       </div>{/each}
                     {#if !public_preview && experience.verification !== "Verified" && experience.verification !== "Pending"}<button
                         class="button button_outline button_small"
@@ -453,10 +449,10 @@
             </div>
 
           </section>
-          <details class="profile_section profile_disclosure"><summary>Current & next engagement</summary><div class="profile_engagement_inline"><Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} /></div></details>
-          <details class="profile_section profile_disclosure"><summary>About & aspirations</summary>
+          <section id="profile-engagement" class="profile_section profile_engagement_section"><div class="profile_engagement_inline"><Engagement_summary profile={$profile} public_view={public_preview} format_amount={format_preference} location_label={$location_label} on:edit={() => edit("preferences")} /></div></section>
+          <section id="profile-about" class="profile_section">
             <div class="profile_section_heading">
-              <h2>A little about me</h2>
+              <h2>About & aspirations</h2>
               {#if !public_preview}<button
                   class="icon_button"
                   aria-label="Edit about me"
@@ -475,7 +471,7 @@
                   {paragraph}
                 </p>{/each}
             </div>
-          </details>
+          </section>
           <section id="profile-skills" class="profile_section">
             <Profile_skills readonly={public_preview} />
           </section>
@@ -672,7 +668,7 @@
           </dl>
           <div class="sidebar_education">
             <div class="profile_section_heading">
-              <h2>Where it began</h2>
+              <h2>Education</h2>
               <span class="section_label">EDUCATION</span>
             </div>
             <div class="education_row">
@@ -697,7 +693,7 @@
             </div>
           </div>
         </section>
-        <section class="profile_side_card profile_personal_card"><div class="side_card_heading"><h2>Behind the experience</h2></div><div class="profile_portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /><div><strong>{$profile.name}</strong><p>{$profile.pronouns || $profile.title}</p></div></div>{#if $profile.website}<p>{$profile.website}</p>{/if}{#if $profile.social_links.length}<div class="profile_socials">{#each $profile.social_links as link}<Social_icon {link} />{/each}</div>{/if}</section>
+        <section class="profile_side_card profile_links_card"><div class="side_card_heading"><h2>Links</h2></div>{#if shows("contact_visibility")}<p><a href={`mailto:${$profile.email}`}>{$profile.email}</a></p>{#if $profile.phone}<p><a href={`tel:${$profile.phone}`}>{$profile.phone}</a></p>{/if}{/if}{#if $profile.website}<p class="profile_website">{$profile.website}</p>{:else}<p class="form_helper">No website added.</p>{/if}{#if $profile.social_links.length}<div class="profile_socials">{#each $profile.social_links as link}<Social_icon {link} />{/each}</div>{/if}</section>
         {#if !public_preview}<div class="profile_completion"><strong>Profile essentials: {profile_completion($profile)}%</strong><progress max="100" value={profile_completion($profile)} aria-label="Profile completeness"></progress></div>{/if}
       </aside>{/if}
     </div>{/if}

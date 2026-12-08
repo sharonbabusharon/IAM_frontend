@@ -10,7 +10,6 @@
   // Mirrors the backend limits (findJobs domain/profiles: MaxSkills, MaxSkillGroups).
   const max_skills = 50;
   const max_groups = 20;
-  let all_open = false;
   let editing = false;
   let groups = [];
   let dragged = null;
@@ -111,7 +110,7 @@
 </script>
 
 <div class="profile_section_heading">
-  <h2>The craft I bring</h2>
+  <h2>Skills</h2>
   {#if !readonly}<button
       class="button button_outline button_small"
       on:click={open}>{displayed.length ? "Edit skills ✎" : "Add skills"}</button
@@ -119,23 +118,12 @@
 </div>
 {#each displayed as group}<div style="margin-bottom:18px">
     <h3 style="font-size:13px;margin-bottom:12px">{group.name}</h3>
-    <Skill_line skills={group.skills} />
+    <Skill_line skills={group.skills} always_open />
   </div>{:else}<p class="form_helper">
     {readonly
       ? "No skills added yet."
       : "Add the skills you work with and group them the way you’d like to be seen."}
   </p>{/each}
-{#if $profile.skills?.length}<button class="text_link" on:click={() => (all_open = true)}
-    >View all skills ({$profile.skills.length}) ↗</button
-  >{/if}
-{#if all_open}<Modal
-    title="The full skill set"
-    on:close={() => (all_open = false)}
-    >{#each displayed as group}<h3>{group.name}</h3>
-      <div class="skill_chips">
-        {#each group.skills as skill}<span>{skill}</span>{/each}
-      </div>{/each}</Modal
-  >{/if}
 {#if editing}<Modal title="Your skills" wide on:close={() => (editing = false)}>
  <div class="skill_add_row">
   <div class="field_label">Add a skill<Predictive_input label="Search skills" placeholder="Try Figma or project management" bind:value={query} options={$skill_terms.map((t) => t.name)} on:submit={() => add(query)} /></div>

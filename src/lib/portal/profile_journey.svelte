@@ -6,10 +6,7 @@
   export let profile;
   export let public_preview = false;
   const dispatch = createEventDispatcher();
-  let expanded = false;
   $: steps = profile_milestones(profile);
-  $: visible_steps = expanded ? steps : steps.slice(-3);
-  $: earlier_count = Math.max(0, steps.length - 3);
 </script>
 
 <section class="journey_ribbon" aria-labelledby="journey-heading">
@@ -19,13 +16,13 @@
   </div>
 
   {#if steps.length}
-    <ol class="milestone_track" class:expanded aria-label="Career milestones, oldest to newest">
-      {#each visible_steps as step (step.id)}
+    <ol class="milestone_track" class:expanded={steps.length > 3} aria-label="Career milestones, oldest to newest">
+      {#each steps as step (step.id)}
         <li class:current={step.current}>
           <a class="milestone_link" href={step.href} aria-label={`${step.title}, ${step.organisation}, ${step.date}. View details.`}>
             <span class="milestone_marker" aria-hidden="true"><Icon name={step.kind === "education" ? "spark" : step.kind === "promotion" ? "chart" : "briefcase"} size={16} /></span>
             <span class="milestone_content">
-              <span class="milestone_meta"><span>{step.date}</span>{#if step.current}<span class="current_flag">NOW</span>{/if}{#if step.kind === "promotion"}<span class="promotion_flag">Promoted</span>{/if}</span>
+              <span class="milestone_meta"><span>{step.date.replace(/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (?=\d{4})/g, "")}</span>{#if step.current}<span class="current_flag">NOW</span>{/if}{#if step.kind === "promotion"}<span class="promotion_flag">Promoted</span>{/if}</span>
               <strong>{step.title}</strong>
               {#if step.organisation}<span class="milestone_company">{step.organisation}</span>{/if}
               {#if step.kind === "education"}<span class="milestone_kind">{step.badge}</span>{/if}
@@ -35,7 +32,6 @@
         </li>
       {/each}
     </ol>
-    {#if earlier_count}<button class="journey_expand" aria-expanded={expanded} on:click={() => expanded = !expanded}>{expanded ? "Show recent milestones" : `Show ${earlier_count} earlier ${earlier_count === 1 ? "milestone" : "milestones"}`}<Icon name="chevron-down" size={15} /></button>{/if}
   {:else}
     <p class="journey_empty">Education and experience will appear here as they’re added.</p>
     {#if !public_preview}<button class="journey_expand" on:click={() => dispatch("edit")}>Add your first chapter <Icon name="plus" size={15} /></button>{/if}
@@ -73,18 +69,12 @@
   .journey_expand{display:flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 -10px;padding:0;font:inherit;font-size:12px;background:none;border:0;color:#fff;cursor:pointer;text-align:left}
   .journey_empty{font-size:13px;line-height:1.6;margin:0;color:#e1e9ff}
   @media(max-width:700px){
-    .journey_ribbon{margin:14px -16px 12px;padding:16px}
-    .ribbon_heading{margin-bottom:14px;gap:10px}.ribbon_eyebrow{font-size:8px;margin-bottom:4px}.ribbon_heading h2{font-size:18px;gap:8px}.ribbon_heading h2>span{font-size:20px}.ribbon_experience{font-size:10px;gap:5px;min-height:44px}
-    .milestone_track{display:block;overflow:visible}.milestone_track>li,.milestone_track.expanded>li{min-width:0}
-    .milestone_track>li:not(:last-child)::after{left:12px;right:auto;top:25px;bottom:0;width:1px;height:auto}
-    .milestone_link{display:flex;flex-direction:row;gap:12px;padding:0 0 14px;border-radius:4px}
-    .milestone_track>li:last-child .milestone_link{padding-bottom:0}
-    .milestone_marker{width:25px;height:25px;margin-top:0}.milestone_marker :global(svg){width:13px;height:13px}
-    .current .milestone_marker{box-shadow:0 0 0 3px #dff6ac18}
-    .milestone_content{gap:2px}.milestone_meta{font-size:10px;gap:8px;min-height:15px}.milestone_content strong{font-size:14px;line-height:1.35;padding-right:12px}
-    .milestone_company{font-size:11px;line-height:1.4}.milestone_kind{display:none}.milestone_arrow{opacity:.8;right:0;top:18px;font-size:13px}
-    .journey_expand{margin-top:9px;margin-bottom:-6px;font-size:11px}
+    .journey_ribbon{margin:12px -14px 0;padding:12px 14px 14px}
+    .ribbon_heading{margin-bottom:10px;gap:10px}.ribbon_eyebrow{display:none}.ribbon_heading h2{font-size:16px;gap:8px}.ribbon_heading h2>span{font-size:19px}.ribbon_experience{font-size:10px;gap:5px;min-height:36px}
+    .milestone_track{display:flex;overflow-x:auto;padding-bottom:6px;gap:0;scroll-snap-type:x proximity}.milestone_track>li{min-width:96px;flex:1;scroll-snap-align:start}.milestone_track.expanded>li{min-width:145px}
+    .milestone_track>li:not(:last-child)::after{left:22px;right:0;top:11px;height:1px;width:auto;bottom:auto}
+    .milestone_link{display:flex;flex-direction:column;gap:7px;padding:0 10px 0 0;border-radius:4px}.milestone_marker{width:22px;height:22px}.milestone_marker :global(svg){width:12px;height:12px}.current .milestone_marker{box-shadow:none}
+    .milestone_content{gap:3px}.milestone_meta{font-size:9px;gap:4px;line-height:1.4}.milestone_meta .current_flag{font-size:7px;padding:0 3px}.milestone_content strong{font-size:12px;line-height:1.4;letter-spacing:0}.milestone_company{font-size:11px;line-height:1.4}.milestone_kind,.milestone_arrow{display:none}.journey_empty{font-size:12px}
   }
-  @media(max-width:360px){.journey_ribbon{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.ribbon_experience{font-size:10px}.ribbon_heading h2{font-size:17px}.ribbon_heading h2>span{display:none}}
   @media(prefers-reduced-motion:reduce){.milestone_arrow{transition:none}}
 </style>

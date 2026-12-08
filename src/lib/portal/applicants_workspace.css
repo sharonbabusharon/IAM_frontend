@@ -7,3 +7,18 @@
   @media(max-width:700px){.applicant_workspace{padding:16px 16px 36px}.applicant_topline{font-size:11px;align-items:center}.applicant_topline>span{max-width:140px;text-align:right;line-height:1.5}.applicant_heading{margin:14px 0 18px;gap:12px}.applicant_heading h1{font-size:27px}.applicant_heading p{font-size:12px;line-height:1.5;max-width:220px}.applicant_heading>.button{font-size:11px;padding:10px;min-height:42px}.applicant_filters{grid-template-columns:1fr 1fr;padding:14px;gap:12px}.applicant_filters label:first-child{grid-column:1/-1}.applicant_filters input,.applicant_filters select,.applicant_actions select{font-size:16px}.applicant_columns{display:none}.applicant_row{grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px}.applicant_person{grid-column:1/-1}.applicant_experience{gap:3px}.applicant_availability{gap:3px}.applicant_actions{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center;padding-top:12px;border-top:1px solid #edf0f7;gap:12px}.applicant_actions button{text-align:right;min-height:44px}.applicant_detail dl{gap:18px 14px}.applicant_detail dd{font-size:13px}}
 
 .portal .applicant_workspace .workspace_shell{display:block;margin-top:0}.portal .applicant_workspace .workspace_panel{padding:0;border:0;background:none}.portal .applicant_workspace .panel_heading{margin:20px 0}.portal .applicant_workspace .panel_heading h2{font-size:15px}.portal .applicant_workspace .workspace_toolbar{background:white;padding:16px;border:1px solid #dce2f0;border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.portal .applicant_workspace .workspace_toolbar>*{min-width:0;width:100%;min-height:44px;margin:0}@media(max-width:700px){.portal .applicant_workspace .workspace_toolbar{grid-template-columns:1fr 1fr}.portal .applicant_workspace .workspace_toolbar>input:first-child{grid-column:1/-1}.portal .applicant_workspace .workspace_toolbar input,.portal .applicant_workspace .workspace_toolbar select{font-size:16px}}
+
+.portal .applicant_workspace .applicant_person .applicant_job_context{font-size:11px;line-height:1.45;color:#50617c;margin-top:4px}
+.portal .dossier_skills h3{font-size:14px;margin:16px 0 10px}
+@media(max-width:700px){
+ .portal .applicant_workspace .applicant_heading{margin:4px 0 10px}
+ .portal .applicant_workspace .applicant_topline>span{font-size:9px}
+ .portal .applicant_workspace .applicant_results{min-height:36px}
+ .portal .applicant_workspace .applicant_person .applicant_job_context{font-size:10px;margin-top:3px}
+ .portal .applicant_workspace .applicant_searchbar{padding:0;border:0;background:none;gap:10px;grid-template-columns:1fr}
+ .portal .applicant_workspace .applicant_searchbar>label:first-child{grid-column:1/-1}
+ .portal .applicant_detail dl{padding:16px 0;gap:16px 12px}
+ .portal .applicant_detail_role{font-size:16px;margin-bottom:10px}
+ .portal .portal_modal.mobile_sheet .modal_heading{padding:12px 0;margin-bottom:12px}
+ .portal .portal_modal.mobile_sheet .modal_heading h2{font-size:22px}
+}

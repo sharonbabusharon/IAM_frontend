@@ -52,7 +52,7 @@
 
 {#if projects.length || !readonly}<section class="profile_section">
     <div class="profile_section_heading">
-      <h2>A few things I’ve made</h2>
+      <h2>Projects</h2>
       {#if readonly}<span class="section_label">SELECTED WORK</span>{:else}<button
           class="button button_outline button_small"
           on:click={start}>{projects.length ? "Edit projects" : "Add a project"}</button
