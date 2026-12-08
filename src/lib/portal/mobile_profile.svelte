@@ -54,7 +54,7 @@
     <svg class="mp_curves" viewBox="0 0 390 380" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 260C95 220 82 130 238 104S370 46 410-12M-20 322C110 312 118 174 261 154S390 85 410 24"/><circle cx="330" cy="83" r="3"/><circle cx="190" cy="165" r="4"/></svg>
     <div class="mp_avatar_row"><div class="mp_avatar" class:mp_premium={premium}><Profile_photo {initials} readonly={public_view} {premium} />{#if premium}<span class="mp_pro">PRO</span>{/if}</div><span class="mp_status" class:mp_closed={!profile.open}><span></span>{profile.open ? 'Open to opportunities' : 'Not actively looking'}</span></div>
     <h1>{profile.name}</h1>
-    <p class="mp_role">{profile.title}{#if !field_hidden(profile, 'current_work_type', public_view) && (profile.current_company || current_role?.company)} at <strong>{profile.current_company || current_role.company}</strong>{/if}{#if experience} · {experience.replace('years', 'yrs')}{/if}</p>
+    <p class="mp_role">{profile.title}{#if !field_hidden(profile, 'current_work_type', public_view) && (profile.current_company || current_role?.company)}{" at "}<strong>{profile.current_company || current_role.company}</strong>{/if}{#if experience}{" · "}{experience.replace('years', 'yrs')}{/if}</p>
     <p class="mp_location"><Icon name="location" size={16} />{#if field_hidden(profile, 'location', public_view)}<Hidden_value />{:else}{profile.location || 'Location not added'}{/if}</p>
     {#if profile.pronouns}<p class="mp_pronouns">{profile.pronouns}</p>{/if}
     <div class="mp_contacts">
@@ -70,7 +70,7 @@
     <div class="mp_completion"><progress max="100" value={profile_completion(profile)} aria-label="Profile completeness"></progress><span>Profile {profile_completion(profile)}% complete</span></div>
     {#if sample}<small class="mp_sample">Sample insights</small>{/if}
   </section>
-  <nav class="mp_tabs" aria-label="Mobile profile sections">{#each [['overview','Overview'],['activity','Activity'],['jobs',public_view ? 'Jobs posted' : 'My jobs'],...(!public_view ? [['preferences','Settings']] : [])] as [tab,label]}<a href={tab_href(tab)} aria-current={current_tab === tab ? 'page' : undefined} class:active={current_tab === tab}>{label}</a>{/each}</nav>
+  <nav class="mp_tabs" aria-label="Mobile profile sections">{#each [['overview','Overview'],['activity','Activity'],['jobs',public_view ? 'Jobs posted' : 'My jobs'],...(!public_view ? [['preferences','Settings']] : [])] as [tab,label]}<a href={tab_href(tab)} data-sveltekit-noscroll data-sveltekit-keepfocus aria-current={current_tab === tab ? 'page' : undefined} class:active={current_tab === tab}>{label}</a>{/each}</nav>
   {#if current_tab === 'overview'}
     <section class="mp_now" aria-label="Right now"><h2>Right now</h2><div class="mp_now_chips">{#each [['notice','Notice',notice],['work_mode','Wants',profile.work_mode],['current_work_type','',profile.current_work_type || current_role?.type]] as [key,label,value]}<span>{#if label}<span class="mp_muted">{label}</span>{/if}{#if field_hidden(profile,key,public_view)}<Hidden_value />{:else}<strong>{value || 'Not specified'}</strong>{/if}</span>{/each}</div></section>
     <section class="mp_card mp_pathway" aria-label="Career pathway">
