@@ -1,52 +1,172 @@
 /* Profile reading order: brief, journey, then open supporting evidence. */
-.portal .recruiter_first .experience_detail_heading {font-size:12px;font-weight:600;margin:12px 0 6px;color:#50617c}
-.portal .recruiter_first .experience_details {margin-top:4px}
-.portal .recruiter_first .profile_website {overflow-wrap:anywhere;font-size:13px}
-.portal .recruiter_first .profile_links_card a {overflow-wrap:anywhere;font-size:13px}
-.portal .recruiter_first .profile_links_card p {margin:8px 0}
-.portal .recruiter_first .profile_engagement_section {padding:0;border:0;background:none}
-.portal .recruiter_first .profile_engagement_inline {gap:14px}
-.portal .recruiter_first .profile_engagement_inline .engagement_card {background:white;padding:18px;border-radius:14px}
-.portal .recruiter_first .profile_engagement_inline .side_card_heading {margin-bottom:12px;gap:8px}
-.portal .recruiter_first .profile_engagement_inline .side_card_heading h2 {font-size:17px;line-height:1.3}
-.portal .recruiter_first .profile_engagement_inline .career_preferences {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.portal .recruiter_first .profile_engagement_inline .career_preferences>div {min-width:0}
-.portal .recruiter_first .profile_engagement_inline dd {overflow-wrap:anywhere}
-.portal .recruiter_first .profile_socials {padding-top:6px;padding-bottom:6px}
-@media(max-width:700px){
- .portal .recruiter_first {width:100%;max-width:100%;padding:6px 12px 28px}
- .portal .recruiter_first .profile_review_bar {margin:0 2px 6px;gap:8px;min-height:30px}
- .portal .recruiter_first .profile_contact_actions {display:flex;flex-wrap:wrap;padding:0 14px;gap:0 18px;border-top:0}
- .portal .recruiter_first .profile_contact_actions a,
-.portal .recruiter_first .profile_contact_actions button {min-height:44px;font-size:12px}
- .portal .recruiter_first .profile_navigation {padding:0 14px}
- .portal .recruiter_first .profile_navigation nav {gap:18px}
- .portal .recruiter_first .profile_navigation nav a {font-size:12px;padding:12px 0}
- .portal .recruiter_first .profile_content_grid,
-.portal .recruiter_first .profile_main_content,
-.portal .recruiter_first .profile_sidebar {gap:12px}
- .portal .recruiter_first .profile_section,
-.portal .recruiter_first .profile_side_card {padding:14px;border-radius:14px}
- .portal .recruiter_first .profile_section_heading h2,
-.portal .recruiter_first .side_card_heading h2 {font-size:18px;line-height:1.35}
- .portal .recruiter_first .profile_section_heading {margin-bottom:10px}
- .portal .recruiter_first .experience_timeline article {padding-bottom:18px}
- .portal .recruiter_first .experience_details p {margin:6px 0;font-size:13px;line-height:1.6}
- .portal .recruiter_first .experience_detail_heading {margin-top:9px;font-size:11px}
- .portal .recruiter_first .profile_engagement_section {padding:0}
- .portal .recruiter_first .profile_engagement_inline {gap:12px}
- .portal .recruiter_first .profile_engagement_inline .engagement_card {padding:14px}
- .portal .recruiter_first .profile_engagement_inline .career_preferences {gap:12px}
- .portal .recruiter_first .profile_engagement_inline .career_preferences dd {font-size:12px;line-height:1.45}
- .portal .recruiter_first .profile_engagement_inline .career_preferences dt {font-size:10px;margin-bottom:3px}
- .portal .recruiter_first .about_text p {font-size:13px;line-height:1.65;margin:8px 0}
- .portal .recruiter_first .skill_line_items {gap:6px}
- .portal .recruiter_first .skill_line_items>span {font-size:12px;padding:5px 8px}
- .portal .recruiter_first .profile_completion {padding:12px 14px}
+.portal .recruiter_first .experience_detail_heading {
+	font-size: 12px;
+	font-weight: 600;
+	margin: 12px 0 6px;
+	color: #50617c;
+}
+.portal .recruiter_first .experience_details {
+	margin-top: 4px;
+}
+.portal .recruiter_first .profile_website {
+	overflow-wrap: anywhere;
+	font-size: 13px;
+}
+.portal .recruiter_first .profile_links_card a {
+	overflow-wrap: anywhere;
+	font-size: 13px;
+}
+.portal .recruiter_first .profile_links_card p {
+	margin: 8px 0;
+}
+.portal .recruiter_first .profile_engagement_section {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.portal .recruiter_first .profile_engagement_inline {
+	gap: 14px;
+}
+.portal .recruiter_first .profile_engagement_inline .engagement_card {
+	background: white;
+	padding: 18px;
+	border-radius: 14px;
+}
+.portal .recruiter_first .profile_engagement_inline .side_card_heading {
+	margin-bottom: 12px;
+	gap: 8px;
+}
+.portal .recruiter_first .profile_engagement_inline .side_card_heading h2 {
+	font-size: 17px;
+	line-height: 1.3;
+}
+.portal .recruiter_first .profile_engagement_inline .career_preferences {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 12px;
+}
+.portal .recruiter_first .profile_engagement_inline .career_preferences > div {
+	min-width: 0;
+}
+.portal .recruiter_first .profile_engagement_inline dd {
+	overflow-wrap: anywhere;
+}
+.portal .recruiter_first .profile_socials {
+	padding-top: 6px;
+	padding-bottom: 6px;
+}
+@media (max-width: 700px) {
+	.portal .recruiter_first {
+		width: 100%;
+		max-width: 100%;
+		padding: 6px 12px 28px;
+	}
+	.portal .recruiter_first .profile_review_bar {
+		margin: 0 2px 6px;
+		gap: 8px;
+		min-height: 30px;
+	}
+	.portal .recruiter_first .profile_contact_actions {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 0 14px;
+		gap: 0 18px;
+		border-top: 0;
+	}
+	.portal .recruiter_first .profile_contact_actions a,
+	.portal .recruiter_first .profile_contact_actions button {
+		min-height: 44px;
+		font-size: 12px;
+	}
+	.portal .recruiter_first .profile_navigation {
+		padding: 0 14px;
+	}
+	.portal .recruiter_first .profile_navigation nav {
+		gap: 18px;
+	}
+	.portal .recruiter_first .profile_navigation nav a {
+		font-size: 12px;
+		padding: 12px 0;
+	}
+	.portal .recruiter_first .profile_content_grid,
+	.portal .recruiter_first .profile_main_content,
+	.portal .recruiter_first .profile_sidebar {
+		gap: 12px;
+	}
+	.portal .recruiter_first .profile_section,
+	.portal .recruiter_first .profile_side_card {
+		padding: 14px;
+		border-radius: 14px;
+	}
+	.portal .recruiter_first .profile_section_heading h2,
+	.portal .recruiter_first .side_card_heading h2 {
+		font-size: 18px;
+		line-height: 1.35;
+	}
+	.portal .recruiter_first .profile_section_heading {
+		margin-bottom: 10px;
+	}
+	.portal .recruiter_first .experience_timeline article {
+		padding-bottom: 18px;
+	}
+	.portal .recruiter_first .experience_details p {
+		margin: 6px 0;
+		font-size: 13px;
+		line-height: 1.6;
+	}
+	.portal .recruiter_first .experience_detail_heading {
+		margin-top: 9px;
+		font-size: 11px;
+	}
+	.portal .recruiter_first .profile_engagement_section {
+		padding: 0;
+	}
+	.portal .recruiter_first .profile_engagement_inline {
+		gap: 12px;
+	}
+	.portal .recruiter_first .profile_engagement_inline .engagement_card {
+		padding: 14px;
+	}
+	.portal .recruiter_first .profile_engagement_inline .career_preferences {
+		gap: 12px;
+	}
+	.portal .recruiter_first .profile_engagement_inline .career_preferences dd {
+		font-size: 12px;
+		line-height: 1.45;
+	}
+	.portal .recruiter_first .profile_engagement_inline .career_preferences dt {
+		font-size: 10px;
+		margin-bottom: 3px;
+	}
+	.portal .recruiter_first .about_text p {
+		font-size: 13px;
+		line-height: 1.65;
+		margin: 8px 0;
+	}
+	.portal .recruiter_first .skill_line_items {
+		gap: 6px;
+	}
+	.portal .recruiter_first .skill_line_items > span {
+		font-size: 12px;
+		padding: 5px 8px;
+	}
+	.portal .recruiter_first .profile_completion {
+		padding: 12px 14px;
+	}
 }
 
-@media(max-width:700px){
- .portal .recruiter_first .profile_contact_actions>a {flex-basis:auto;width:auto}
- .portal .recruiter_first .profile_contact_actions>button {padding:0;border:0;background:none;box-shadow:none}
- .portal .recruiter_first .profile_contact_actions {gap:0 20px}
+@media (max-width: 700px) {
+	.portal .recruiter_first .profile_contact_actions > a {
+		flex-basis: auto;
+		width: auto;
+	}
+	.portal .recruiter_first .profile_contact_actions > button {
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+	.portal .recruiter_first .profile_contact_actions {
+		gap: 0 20px;
+	}
 }

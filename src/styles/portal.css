@@ -1,14 +1,14 @@
 /* Portal styles, in cascade order: later files override earlier ones. */
-@import "./portal/portal.css";
-@import "./portal/portal_pages.css";
-@import "./portal/cobalt_pages.css";
-@import "./portal/requirement_fields.css";
-@import "./portal/workspace.css";
-@import "./portal/refinements.css";
-@import "./portal/recruiter_first.css";
-@import "./portal/applicants_workspace.css";
-@import "./portal/mobile_workflows.css";
-@import "./portal/form_validation.css";
-@import "./portal/profile_screening.css";
-@import "./portal/mobile_profile.css";
-@import "./portal/desktop_profile.css";
+@import './portal/portal.css';
+@import './portal/portal_pages.css';
+@import './portal/cobalt_pages.css';
+@import './portal/requirement_fields.css';
+@import './portal/workspace.css';
+@import './portal/refinements.css';
+@import './portal/recruiter_first.css';
+@import './portal/applicants_workspace.css';
+@import './portal/mobile_workflows.css';
+@import './portal/form_validation.css';
+@import './portal/profile_screening.css';
+@import './portal/mobile_profile.css';
+@import './portal/desktop_profile.css';
