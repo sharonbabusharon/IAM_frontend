@@ -19,20 +19,12 @@
   margin: 12px 0;
   font-size: 12px;
 }
-.filter_panel small,
-.filter_hint {
+.filter_panel small {
   display: block;
   font-size: 11px;
   line-height: 1.6;
   color: var(--muted, #657088);
   margin: 10px 0;
-}
-.filter_option_list {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  max-height: 235px;
-  overflow: auto;
 }
 .filter_panel .filter_checkbox {
   display: flex;
@@ -185,18 +177,6 @@
 .profile_repeat_row .button {
   margin-top: 10px;
 }
-.profile_data_list {
-  display: grid;
-  gap: 12px;
-}
-.profile_data_list p {
-  margin: 4px 0;
-  font-size: 13px;
-  line-height: 1.6;
-}
-.profile_data_list small {
-  color: var(--muted, #657088);
-}
 .promoted_tag {
   display: inline-block;
   color: #ba3636;
@@ -224,8 +204,7 @@
   padding: 8px 5px;
   border-bottom: 1px solid #dce1ef;
 }
-.job_card_bottom strong,
-.job_facts_strip strong {
+.job_card_bottom strong {
   overflow-wrap: anywhere;
 }
 /* Career timeline: the roles inside one employment record. */

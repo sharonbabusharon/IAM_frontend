@@ -610,48 +610,6 @@
 .portal .landing_refresh .reach_grid article > span {
   display: none;
 }
-.portal .profile_page_intro {
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.portal .profile_page_intro .edit_profile_button {
-  position: static !important;
-  margin: 0 0 3px auto;
-  align-self: flex-end;
-}
-.portal .profile_name_row {
-  align-items: center;
-  gap: 20px;
-  justify-content: space-between;
-}
-.profile_mini_analytics {
-  display: grid;
-  grid-template-columns: 1fr 70px;
-  gap: 3px 10px;
-  font-size: 11px;
-  text-decoration: none;
-  color: #3155ef;
-  flex-shrink: 0;
-}
-.profile_mini_analytics strong {
-  font-size: 16px;
-}
-.profile_mini_analytics strong span {
-  font-weight: 400;
-  font-size: 10px;
-  display: block;
-  color: #64718a;
-}
-.profile_mini_analytics small {
-  font-size: 9px;
-  color: #748098;
-  grid-column: 1/-1;
-}
-.profile_mini_analytics svg {
-  width: 70px;
-  height: 25px;
-  align-self: center;
-}
 .profile_contact_actions {
   display: flex;
   gap: 12px 22px;
@@ -697,96 +655,9 @@
 .profile_social_icon strong {
   font-size: 13px;
 }
-/* The track scrolls independently when a profile has many milestones. */
-.portal .journey_cover {
-  height: auto;
-  min-height: 218px;
-  padding: 0;
-  border-radius: 20px 20px 0 0;
-}
-.career_path {
-  padding: 24px 30px 34px;
-  color: white;
-  min-width: 0;
-}
-.career_path_label {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: #dce5ff;
-}
-.career_path_steps {
-  display: grid;
-  grid-template-columns: repeat(var(--milestone_count), minmax(0, 1fr));
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(140px, 1fr);
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #a3b8ff transparent;
-  margin: 20px 0 0;
-  padding: 4px 3px 12px;
-  list-style: none;
-}
-.career_path_steps > li {
-  position: relative;
-  min-width: 0;
-}
-.career_path_steps > li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  width: 100%;
-  height: 1px;
-  background: #91aaff;
-}
-.journey_step {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 0 8px;
-  color: white;
-  text-align: center;
-  text-decoration: none;
-}
-.journey_dot {
-  width: 30px;
-  height: 30px;
-  background: #3155ef;
-  border: 1px solid #c5d2ff;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  line-height: 1;
-  margin-bottom: 5px;
-  animation: journey_arrive 0.7s both;
-  animation-delay: calc(var(--step) * 0.12s);
-}
-.journey_title {
-  font-size: 13px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
 .journey_date {
   font-size: 12px;
   color: #dce5ff;
-}
-.journey_detail {
-  font-size: 11px;
-  line-height: 1.5;
-  color: #e2e9ff;
-}
-.journey_step:hover .journey_dot {
-  background: #172448;
-  border-color: #dfff8c;
-}
-.journey_step:focus-visible {
-  outline: 2px solid #dfff8c;
-  outline-offset: 2px;
-  border-radius: 8px;
 }
 @keyframes journey_arrive {
   from {
@@ -926,12 +797,6 @@
   font-weight: 600;
   margin: 0;
 }
-.profile_posted_jobs {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: 20px;
-}
 @media (max-width: 1100px) {
   .install_app span {
     display: none;
@@ -959,13 +824,6 @@
     max-width: 121px;
     height: 29px;
   }
-  .portal .unified_post {
-    padding: 9px 11px;
-    font-size: 11px;
-  }
-  .portal .unified_post svg {
-    display: none;
-  }
   .header_balance {
     padding: 5px 7px;
   }
@@ -975,9 +833,6 @@
   .header_balance small {
     font-size: 8px;
   }
-  .header_balance ~ .unified_post {
-    display: none;
-  }
   .portal .unified_actions {
     gap: 5px;
   }
@@ -985,7 +840,7 @@
     padding: 8px 5px;
   }
   .portal .results_search,
-  .portal .search_input_row {
+.portal .search_input_row {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -1001,7 +856,7 @@
     border-bottom: 1px solid #e1e6ef;
   }
   .portal .search_input_row > .predictive_picker + .predictive_picker,
-  .portal .results_search > .predictive_picker + .predictive_picker {
+.portal .results_search > .predictive_picker + .predictive_picker {
     border-left: 0;
   }
   .portal .predictive_options {
@@ -1010,7 +865,7 @@
     max-height: 300px;
   }
   .portal .results_search > button,
-  .portal .search_input_row > button {
+.portal .search_input_row > button {
     margin: 10px;
     justify-content: center;
     width: auto;
@@ -1029,7 +884,7 @@
     padding: 14px 18px;
   }
   .portal .refined_job h3,
-  .portal .list_view .refined_job h3 {
+.portal .list_view .refined_job h3 {
     font-size: 22px;
   }
   .portal .landing_refresh .reach_section {
@@ -1047,44 +902,10 @@
   .portal .landing_refresh .reach_grid article h3 {
     font-size: 10px;
   }
-  .portal .profile_name_row {
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .portal .profile_name_row h2 {
-    width: 100%;
-  }
-  .profile_mini_analytics {
-    grid-template-columns: auto 70px;
-    margin: 0 0 6px;
-  }
   .profile_contact_actions {
     padding: 0 22px 20px;
     gap: 12px 18px;
     overflow-wrap: anywhere;
-  }
-  .portal .journey_cover {
-    min-height: 220px;
-  }
-  .career_path {
-    padding: 22px 16px 32px;
-  }
-  .career_path_steps {
-    grid-auto-columns: minmax(96px, 1fr);
-    margin-top: 18px;
-  }
-  .journey_step {
-    padding: 0 6px;
-  }
-  .portal .profile_page_intro {
-    align-items: flex-start;
-  }
-  .portal .profile_page_intro > div {
-    width: 100%;
-  }
-  .portal .profile_page_intro .edit_profile_button {
-    margin-left: 0;
   }
   .posting_analytics_grid {
     grid-template-columns: 1fr;
@@ -1110,9 +931,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .journey_dot {
-    animation: none;
-  }
   .portal .refined_job {
     transition: none;
   }
@@ -1135,9 +953,6 @@
   .portal {
     --navigation_height: 63px;
   }
-  .portal .profile_identity_main .profile_meta {
-    gap: 10px 14px;
-  }
   .portal .profile_social_icon {
     flex-shrink: 0;
   }
@@ -1149,29 +964,6 @@
 }
 .portal .refined_job .job_card_top {
   position: static;
-}
-
-.preference_currency {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  margin: 12px 0 7px;
-}
-.preference_currency select {
-  border: 1px solid #dbe1ef;
-  border-radius: 7px;
-  background: white;
-  padding: 6px;
-  color: #3155ef;
-}
-
-.profile_link_note {
-  padding: 0 28px 15px;
-  margin: 0;
-  font-size: 10px;
-  color: #748098;
 }
 
 .portal .landing_refresh .reach_grid article:nth-child(n) {
@@ -1220,10 +1012,6 @@
 }
 .salary_filter_row {
   align-items: end;
-}
-
-.career_path_steps.extended {
-  grid-template-columns: none;
 }
 .posting_analytics_heading > .field_label {
   min-width: 150px;
@@ -1319,7 +1107,7 @@
 
 @media (max-width: 700px) {
   .portal .field_input,
-  .portal .landing_refresh .search_input_row > label > input {
+.portal .landing_refresh .search_input_row > label > input {
     font-size: 16px;
   }
   .portal .salary_filter_row {
@@ -1329,7 +1117,7 @@
 
 @media (max-width: 700px) {
   .portal .landing_refresh .search_input_row > label,
-  .portal .landing_refresh .search_input_row > label:first-child {
+.portal .landing_refresh .search_input_row > label:first-child {
     border: 0;
     border-bottom: 1px solid #dbe1ef;
     border-radius: 0;
@@ -1360,46 +1148,6 @@
     padding: 14px 0;
     margin-top: 6px;
   }
-}
-/* Job details: one-click skill chips and the live match score. */
-.detail_match {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin: 10px 0 12px;
-  font-size: 13px;
-  color: #667188;
-}
-.detail_match strong {
-  color: #192649;
-  font-size: 15px;
-}
-.detail_match.high strong {
-  color: #28714e;
-}
-.detail_skill_toggles {
-  max-height: none;
-  gap: 8px;
-}
-.detail_skill_toggles button {
-  font-size: 13px;
-  padding: 7px 11px;
-  min-height: 36px;
-}
-.detail_skill_toggles button:focus-visible {
-  outline: 2px solid #3155ef;
-  outline-offset: 1px;
-}
-/* Profile: live "Jobs posted by me" rows. */
-.profile_posted_jobs > a {
-  display: grid;
-  gap: 4px;
-  text-decoration: none;
-  color: inherit;
-}
-.profile_posted_jobs > a:hover strong {
-  text-decoration: underline;
 }
 /* Applicant dossier: matched / missing skill chips (spans, not buttons). */
 .matching_skills span {

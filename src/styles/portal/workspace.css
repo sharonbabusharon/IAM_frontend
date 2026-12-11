@@ -84,17 +84,6 @@
   gap: 20px;
   font-size: 13px;
 }
-.unified_post {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
-  background: #3155ef;
-  border-radius: 9px;
-  color: white !important;
-  font-weight: 600;
-  white-space: nowrap;
-}
 .unified_toggle {
   display: none;
   background: none;
@@ -204,12 +193,6 @@
 }
 .compact_filters .filter_pair {
   gap: 10px;
-}
-.compact_filters .secondary_filters {
-  margin-top: 12px;
-}
-.compact_filters .secondary_filters > summary {
-  color: #3155ef;
 }
 .workspace {
   padding: 34px 0 80px;
@@ -334,11 +317,6 @@
 }
 .panel_heading > :not(h2) {
   flex-shrink: 0;
-}
-.preview_role_field {
-  font-size: 12px;
-  color: #636e88;
-  white-space: nowrap;
 }
 .workspace_panel > p + :is(.button, .workspace_hint, .field_label),
 .workspace_form > p + :is(.button, .field_label),
@@ -480,10 +458,6 @@
   background: #edf5df;
   color: #4b6932;
 }
-.workspace_badge.amber {
-  background: #fff4e4;
-  color: #926128;
-}
 .workspace_badge.neutral {
   background: #f0f2f6;
   color: #636e88;
@@ -599,9 +573,6 @@
 .workspace_form .location_picker {
   margin-bottom: 22px;
 }
-.job_preview_description + h3 {
-  margin-top: 24px;
-}
 .workspace > .work_note + .workspace_tiles {
   margin-top: 16px;
 }
@@ -689,10 +660,6 @@
 }
 .workspace_list strong {
   font-size: 14px;
-}
-.workspace_list .list_actions {
-  display: flex;
-  gap: 8px;
 }
 .company_cover {
   height: 190px;
@@ -821,34 +788,6 @@
 }
 .workspace_main {
   min-width: 0;
-}
-.workspace_chart {
-  display: flex;
-  gap: 18px;
-  align-items: flex-end;
-  height: 200px;
-  padding: 20px 0 0;
-}
-.workspace_chart > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  flex: 1;
-  height: 100%;
-  gap: 8px;
-  font-size: 10px;
-  color: #636e88;
-}
-.workspace_chart i {
-  display: block;
-  width: 100%;
-  max-width: 40px;
-  background: #3155ef;
-  border-radius: 5px 5px 0 0;
-}
-.workspace_chart strong {
-  font-size: 11px;
 }
 .org_tree {
   text-align: center;
@@ -1087,9 +1026,6 @@
   .unified_actions {
     gap: 14px;
   }
-  .unified_post {
-    padding: 10px 14px;
-  }
   .unified_mobile {
     display: block;
     position: absolute;
@@ -1225,9 +1161,9 @@
     margin-bottom: 6px;
   }
   .workspace_table td:first-child,
-  .workspace_table td[data-label="Actions"],
-  .workspace_table td[data-label="Stage"],
-  .workspace_table td[data-label="Term"] {
+.workspace_table td[data-label="Actions"],
+.workspace_table td[data-label="Stage"],
+.workspace_table td[data-label="Term"] {
     grid-column: 1 / -1;
   }
   .workspace_table td strong {
@@ -1276,7 +1212,7 @@
     display: contents;
   }
   .workspace_heading .eyebrow_label,
-  .workspace_heading p {
+.workspace_heading p {
     grid-column: 1 / -1;
   }
   .workspace_heading h1 {
@@ -1308,8 +1244,8 @@
     top: -10px;
   }
   .workspace_tiles,
-  .career_start_grid,
-  .editorial_split {
+.career_start_grid,
+.editorial_split {
     grid-template-columns: 1fr;
   }
   .career_start_card {
@@ -1341,30 +1277,21 @@
     background: #fff;
     gap: 12px;
   }
-  .preview_role_field {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .preview_role_field select {
-    min-width: 0;
-    width: auto;
-    flex: 1;
-  }
   .workspace
     :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not(
       [type="range"]
     ),
-  .portal_modal .workspace_form .field_input {
+.portal_modal .workspace_form .field_input {
     font-size: 16px;
     min-height: 48px;
   }
   .workspace .field_label,
-  .portal_modal .workspace_form .field_label {
+.portal_modal .workspace_form .field_label {
     font-size: 13px;
     line-height: 1.5;
   }
   .workspace .field_label small,
-  .workspace .form_helper {
+.workspace .form_helper {
     display: block;
     font-size: 12px;
     line-height: 1.6;
@@ -1387,7 +1314,7 @@
     font-weight: 600;
   }
   .workspace .button,
-  .portal_modal .form_actions .button {
+.portal_modal .form_actions .button {
     min-height: 44px;
     font-size: 13px;
     line-height: 1.5;
@@ -1405,8 +1332,8 @@
     height: 16px;
   }
   .workspace .form_actions,
-  .portal_modal .form_actions,
-  .workspace_actions {
+.portal_modal .form_actions,
+.workspace_actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -1435,7 +1362,7 @@
     gap: 10px 12px;
   }
   .candidate_summary_list .workspace_badge,
-  .candidate_summary_list .button {
+.candidate_summary_list .button {
     grid-column: 2;
     justify-self: start;
   }
@@ -1460,9 +1387,6 @@
   .workspace_toolbar > * {
     flex: 1 1 140px;
     min-width: 0;
-  }
-  .workspace_toolbar > .company_job_options {
-    flex-basis: 100%;
   }
   .workspace_toolbar > .button {
     align-self: stretch;
@@ -1582,18 +1506,11 @@
     align-items: flex-start;
     flex-wrap: wrap;
   }
-  .workspace_list .list_actions {
-    width: 100%;
-    justify-content: flex-end;
-  }
   .workspace_preview {
     align-items: flex-start;
   }
   .workspace_actions .button {
     flex: 1;
-  }
-  .workspace_chart {
-    gap: 10px;
   }
   .workspace_toolbar input {
     min-width: 100%;
@@ -1601,11 +1518,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .career_start_card,
-  .directory_card {
+.directory_card {
     transition: none;
   }
   .career_start_card:hover,
-  .directory_card:hover {
+.directory_card:hover {
     transform: none;
   }
 }
@@ -1628,11 +1545,6 @@
   .unified_actions {
     gap: 4px;
   }
-  .unified_post {
-    gap: 6px;
-    padding: 10px;
-    font-size: 12px;
-  }
 }
 
 .company_cover_image {
@@ -1641,33 +1553,6 @@
   object-fit: cover;
   position: absolute;
   inset: 0;
-}
-.product_image {
-  width: 100%;
-  max-height: 240px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 16px;
-}
-
-.company_job_options {
-  flex-basis: 100%;
-  width: 100%;
-}
-.company_job_options summary {
-  padding: 10px 0;
-}
-
-.job_preview_description {
-  overflow-wrap: anywhere;
-  line-height: 1.8;
-}
-.job_preview_description ul {
-  list-style: disc;
-  padding-left: 24px;
-}
-.job_preview_description h3 {
-  margin-top: 22px;
 }
 
 .candidate_dossier > h3 + p {

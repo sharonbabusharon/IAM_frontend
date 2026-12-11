@@ -137,27 +137,6 @@
 .landing_refresh .brand_dot {
   color: var(--blue);
 }
-.landing_refresh .refresh_header {
-  position: relative;
-  z-index: 20;
-  border-bottom: 1px solid var(--line);
-  background: var(--canvas);
-}
-.landing_refresh .refresh_nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 88px;
-  gap: 28px;
-}
-.landing_refresh .refresh_desktop_nav {
-  display: flex;
-  gap: 27px;
-  align-items: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-.landing_refresh .refresh_desktop_nav > a,
 .landing_refresh .nav_dropdown > summary {
   font-size: 12px;
   font-weight: 550;
@@ -172,70 +151,6 @@
 }
 .landing_refresh .nav_dropdown {
   position: relative;
-}
-.landing_refresh .nav_popover {
-  position: absolute;
-  top: 35px;
-  left: -20px;
-  width: 215px;
-  padding: 10px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 12px 30px #14204414;
-  display: flex;
-  flex-direction: column;
-}
-.landing_refresh .nav_popover :is(a, button) {
-  display: block;
-  background: none;
-  border: 0;
-  text-align: left;
-  padding: 12px;
-  font-size: 12px;
-  border-radius: 6px;
-}
-.landing_refresh .nav_popover :is(a, button):hover {
-  background: #eef1ff;
-  color: var(--blue);
-}
-.landing_refresh .refresh_nav_actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.landing_refresh .install_control {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: none;
-  padding: 0;
-  font-size: 11px;
-}
-.landing_refresh .sign_in_link {
-  font-size: 12px;
-  font-weight: 600;
-}
-.landing_refresh .mobile_nav_toggle {
-  display: none;
-  background: none;
-  border: 0;
-  padding: 6px;
-}
-.landing_refresh .refresh_mobile_nav {
-  display: flex;
-  flex-direction: column;
-  padding: 15px 24px;
-  background: #fff;
-  border-top: 1px solid var(--line);
-}
-.landing_refresh .refresh_mobile_nav :is(a, button) {
-  padding: 12px 0;
-  text-align: left;
-  font-size: 13px;
-  border: 0;
-  background: none;
 }
 .landing_refresh .new_hero {
   padding: 58px 0 30px;
@@ -589,14 +504,6 @@
   cursor: pointer;
   padding: 3px 13px 3px 0;
 }
-.landing_refresh .search_preview_note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  font-size: 9px;
-  color: var(--muted);
-}
 .landing_refresh .trending_links {
   display: flex;
   align-items: center;
@@ -617,45 +524,6 @@
 }
 .landing_refresh .trending_links a:hover {
   color: var(--blue);
-}
-.landing_refresh .company_strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  padding: 30px 0 38px;
-  border-bottom: 1px solid var(--line);
-}
-.landing_refresh .company_strip > span {
-  font-size: 8px;
-  line-height: 1.9;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  flex-shrink: 0;
-}
-.landing_refresh .company_strip strong {
-  font-weight: 600;
-}
-.landing_refresh .company_strip > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex: 1;
-}
-.landing_refresh .company_strip button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.06em;
-  border: 0;
-  background: none;
-  padding: 0;
-}
-.landing_refresh .company_strip .company_logo {
-  background: transparent !important;
 }
 .landing_refresh .opportunities_section,
 .landing_refresh .confidence_section {
@@ -683,243 +551,6 @@
 }
 .landing_refresh .heading_aside .inline_link {
   color: var(--blue);
-}
-.landing_refresh .feed_toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-.landing_refresh .window_tabs {
-  display: flex;
-  gap: 8px;
-}
-.landing_refresh .window_tabs button {
-  font-size: 11px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  background: none;
-  padding: 10px 20px;
-}
-.landing_refresh .window_tabs button.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-.landing_refresh .saved_link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-}
-.landing_refresh .saved_link > span {
-  background: #e7ecff;
-  border-radius: 50%;
-  min-width: 23px;
-  height: 23px;
-  display: grid;
-  place-items: center;
-  color: var(--blue);
-  font-size: 10px;
-}
-.landing_refresh .role_list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.landing_refresh .opportunity_card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  overflow: hidden;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.landing_refresh .opportunity_card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px #14204409;
-}
-.landing_refresh .role_cover {
-  position: relative;
-  background: #e1e8ff;
-  padding: 24px;
-  min-height: 216px;
-  overflow: hidden;
-}
-.landing_refresh .opportunity_card:nth-child(2) .role_cover {
-  background: #e9e0f9;
-}
-.landing_refresh .opportunity_card:nth-child(3) .role_cover {
-  background: #e5edcd;
-}
-.landing_refresh .role_top {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-.landing_refresh .role_top > span:not(.company_logo) {
-  font-size: 13px;
-  font-weight: 600;
-}
-.landing_refresh .role_top small {
-  display: block;
-  font-size: 9px;
-  font-weight: 400;
-  margin-top: 4px;
-  color: #515b76;
-}
-.landing_refresh .mini_save {
-  margin-left: auto;
-  border: 1px solid #fff9;
-  background: #fff5;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-}
-.landing_refresh .mini_save.is_saved {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-}
-.landing_refresh .role_cover h3 {
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 1.12;
-  margin-top: 23px;
-  max-width: 235px;
-  position: relative;
-  z-index: 1;
-  min-height: 60px;
-}
-.landing_refresh .role_location {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 9px;
-  margin-top: 16px;
-  position: relative;
-  z-index: 1;
-  flex-wrap: wrap;
-}
-.landing_refresh .role_location > span {
-  margin-left: auto;
-  border: 1px solid #14204425;
-  border-radius: 20px;
-  padding: 3px 8px;
-  font-size: 8px;
-}
-.landing_refresh .cover_plus {
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-  font-size: 130px;
-  line-height: 1;
-  font-weight: 300;
-  color: #fff6;
-  transform: rotate(15deg);
-  z-index: 0;
-}
-.landing_refresh .role_body {
-  padding: 20px 24px 16px;
-}
-.landing_refresh .role_meta {
-  display: flex;
-  gap: 6px;
-  font-size: 9px;
-  color: var(--muted);
-}
-.landing_refresh .role_meta > span:not(:last-child)::after {
-  content: "·";
-  margin-left: 6px;
-}
-.landing_refresh .role_meta > span:last-child {
-  margin-left: auto;
-}
-.landing_refresh .role_summary {
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 15px 0;
-  min-height: 60px;
-  color: var(--muted);
-}
-.landing_refresh .role_skills {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  min-height: 23px;
-}
-.landing_refresh .role_skills span {
-  padding: 5px 7px;
-  border-radius: 4px;
-  background: #f3f5fb;
-  font-size: 8px;
-  color: #59647b;
-}
-.landing_refresh .role_salary {
-  margin: 21px 0 19px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.landing_refresh .role_salary strong {
-  font-size: 20px;
-  letter-spacing: -0.04em;
-  font-weight: 650;
-}
-.landing_refresh .role_salary > span {
-  font-size: 9px;
-  color: var(--muted);
-}
-.landing_refresh .role_bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding-top: 13px;
-  gap: 8px;
-}
-.landing_refresh .role_bottom > span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 8px;
-  color: var(--muted);
-}
-.landing_refresh .role_link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 10px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.landing_refresh .role_link > span {
-  display: grid;
-  place-items: center;
-  background: var(--blue);
-  color: #fff;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-}
-.landing_refresh .opportunities_note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 21px;
-}
-.landing_refresh .opportunities_note > span:last-child {
-  margin-left: auto;
-  font-size: 8px;
 }
 .landing_refresh .teams_section {
   background: #152247;
@@ -1034,20 +665,6 @@
   content: "·";
   margin-left: 7px;
 }
-.landing_refresh .team_openings {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 8px;
-  color: #c5d0e8;
-  gap: 3px;
-}
-.landing_refresh .team_openings strong {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--lime);
-}
 .landing_refresh .team_arrow {
   display: grid;
   place-items: center;
@@ -1086,17 +703,6 @@
   background: none;
   border: 0;
   padding: 0;
-}
-.landing_refresh .company_search_status {
-  font-size: 12px;
-  line-height: 1.7;
-}
-.landing_refresh .company_search_status button {
-  background: none;
-  color: var(--lime);
-  border: 0;
-  text-decoration: underline;
-  padding: 10px 0 15px;
 }
 .landing_refresh .company_empty {
   padding: 35px;
@@ -1713,41 +1319,6 @@
   --paper: #fff;
   --cream: #f5f7ff;
 }
-.portal:has(.landing_refresh) .company_modal_intro {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-.portal:has(.landing_refresh) .company_modal_intro h3 {
-  margin: 0 0 5px;
-  font-size: 21px;
-}
-.portal:has(.landing_refresh) .company_modal_intro p {
-  margin: 0;
-  color: #636e88;
-  font-size: 12px;
-}
-.portal:has(.landing_refresh) .company_modal_facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 20px 0;
-}
-.portal:has(.landing_refresh) .company_modal_facts > div {
-  background: #f5f7ff;
-  border-radius: 8px;
-  padding: 13px;
-}
-.portal:has(.landing_refresh) .company_modal_facts span {
-  display: block;
-  font-size: 10px;
-  color: #636e88;
-  margin-bottom: 6px;
-}
-.portal:has(.landing_refresh) .company_modal_facts strong {
-  font-size: 12px;
-}
 .portal:has(.landing_refresh) .preview_notice {
   background: #edf1ff;
   border-radius: 7px;
@@ -1756,12 +1327,6 @@
   line-height: 1.8;
   margin-top: 20px;
   color: #44547e;
-}
-.portal:has(.landing_refresh) .preview_points {
-  padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.9;
-  margin-block: 20px;
 }
 @keyframes companion_arrive {
   from {
@@ -1816,15 +1381,6 @@
   .landing_refresh .landing_container {
     width: calc(100% - 64px);
   }
-  .landing_refresh .refresh_desktop_nav {
-    gap: 20px;
-  }
-  .landing_refresh .refresh_nav_actions {
-    gap: 15px;
-  }
-  .landing_refresh .install_control {
-    display: none;
-  }
   .landing_refresh h1 {
     font-size: 75px;
   }
@@ -1835,24 +1391,6 @@
   .landing_refresh .hero_grid {
     grid-template-columns: 1fr 1fr;
     gap: 0;
-  }
-  .landing_refresh .company_strip > div {
-    gap: 15px;
-  }
-  .landing_refresh .company_strip button {
-    font-size: 15px;
-  }
-  .landing_refresh .role_cover {
-    padding: 19px;
-  }
-  .landing_refresh .role_cover h3 {
-    font-size: 24px;
-  }
-  .landing_refresh .role_body {
-    padding: 18px;
-  }
-  .landing_refresh .role_summary {
-    min-height: 80px;
   }
   .landing_refresh .teams_layout {
     gap: 40px;
@@ -1917,15 +1455,6 @@
   }
 }
 @media (max-width: 950px) {
-  .landing_refresh .refresh_desktop_nav {
-    display: none;
-  }
-  .landing_refresh .refresh_nav_actions {
-    margin-left: auto;
-  }
-  .landing_refresh .mobile_nav_toggle {
-    display: block;
-  }
   .landing_refresh .new_hero {
     padding-top: 40px;
   }
@@ -1975,23 +1504,12 @@
   .landing_refresh .search_filters {
     gap: 12px;
   }
-  .landing_refresh .search_preview_note {
-    display: none;
-  }
   .landing_refresh .trending_links {
     gap: 18px;
     font-size: 9px;
   }
   .landing_refresh .trending_links > span {
     display: none;
-  }
-  .landing_refresh .company_strip {
-    align-items: start;
-  }
-  .landing_refresh .company_strip > div {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px 35px;
   }
   .landing_refresh h2 {
     font-size: 42px;
@@ -2001,76 +1519,6 @@
   }
   .landing_refresh .heading_aside p {
     font-size: 11px;
-  }
-  .landing_refresh .role_list {
-    gap: 12px;
-  }
-  .landing_refresh .role_cover {
-    padding: 15px;
-    min-height: 216px;
-  }
-  .landing_refresh .role_cover h3 {
-    font-size: 22px;
-    min-height: 74px;
-    max-width: 170px;
-  }
-  .landing_refresh .role_top {
-    gap: 7px;
-  }
-  .landing_refresh .role_top .company_logo {
-    width: 33px !important;
-    height: 33px !important;
-  }
-  .landing_refresh .role_top small {
-    font-size: 7px;
-  }
-  .landing_refresh .role_top > span:not(.company_logo) {
-    font-size: 11px;
-  }
-  .landing_refresh .mini_save {
-    width: 27px;
-    height: 27px;
-  }
-  .landing_refresh .role_location {
-    font-size: 8px;
-    gap: 3px;
-  }
-  .landing_refresh .role_location > span {
-    margin: 4px 0 0 0;
-  }
-  .landing_refresh .role_body {
-    padding: 15px;
-  }
-  .landing_refresh .role_meta {
-    font-size: 7px;
-    gap: 3px;
-  }
-  .landing_refresh .role_meta > span:not(:last-child)::after {
-    margin-left: 3px;
-  }
-  .landing_refresh .role_summary {
-    font-size: 10px;
-    min-height: 90px;
-  }
-  .landing_refresh .role_skills span {
-    font-size: 7px;
-  }
-  .landing_refresh .role_salary strong {
-    font-size: 18px;
-  }
-  .landing_refresh .role_bottom {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .landing_refresh .role_link {
-    margin-left: auto;
-  }
-  .landing_refresh .opportunities_note {
-    flex-wrap: wrap;
-  }
-  .landing_refresh .opportunities_note > span:last-child {
-    margin-left: 23px;
-    width: 100%;
   }
   .landing_refresh .teams_layout {
     grid-template-columns: 1fr;
@@ -2239,22 +1687,12 @@
   .landing_refresh .landing_container {
     width: calc(100% - 40px);
   }
-  .landing_refresh .refresh_nav {
-    height: 72px;
-    gap: 15px;
-  }
   .landing_refresh .portal_logo {
     font-size: 25px;
   }
   .landing_refresh .portal_logo svg {
     width: 26px;
     height: 29px;
-  }
-  .landing_refresh .refresh_nav_actions {
-    gap: 13px;
-  }
-  .landing_refresh .sign_in_link {
-    display: none;
   }
   .landing_refresh .r_button.small {
     min-height: 34px;
@@ -2361,7 +1799,7 @@
     gap: 9px;
   }
   .landing_refresh .search_input_row > label,
-  .landing_refresh .search_input_row > label:first-child {
+.landing_refresh .search_input_row > label:first-child {
     border: 1px solid var(--line);
     border-radius: 6px;
     padding-inline: 12px;
@@ -2406,31 +1844,8 @@
   .landing_refresh .trending_links > a:last-child {
     display: none;
   }
-  .landing_refresh .company_strip {
-    flex-direction: column;
-    gap: 20px;
-    padding: 30px 0;
-  }
-  .landing_refresh .company_strip > span br {
-    display: none;
-  }
-  .landing_refresh .company_strip > span strong {
-    margin-left: 4px;
-  }
-  .landing_refresh .company_strip > div {
-    width: 100%;
-    gap: 20px 14px;
-  }
-  .landing_refresh .company_strip button {
-    font-size: 15px;
-    gap: 5px;
-  }
-  .landing_refresh .company_strip .company_logo {
-    width: 23px !important;
-    height: 23px !important;
-  }
   .landing_refresh .opportunities_section,
-  .landing_refresh .confidence_section {
+.landing_refresh .confidence_section {
     padding-block: 49px;
   }
   .landing_refresh .landing_section_heading {
@@ -2453,115 +1868,6 @@
   }
   .landing_refresh .heading_aside .inline_link {
     font-size: 11px;
-  }
-  .landing_refresh .feed_toolbar {
-    align-items: start;
-    margin-bottom: 18px;
-    gap: 15px;
-  }
-  .landing_refresh .window_tabs {
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .landing_refresh .window_tabs button {
-    font-size: 9px;
-    padding: 8px 12px;
-  }
-  .landing_refresh .saved_link {
-    font-size: 0;
-    gap: 4px;
-    margin-top: 4px;
-  }
-  .landing_refresh .saved_link > span {
-    font-size: 9px;
-    width: 19px;
-    min-width: 19px;
-    height: 19px;
-  }
-  .landing_refresh .role_list {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .landing_refresh .role_cover {
-    padding: 23px;
-    min-height: 208px;
-  }
-  .landing_refresh .role_top .company_logo {
-    width: 41px !important;
-    height: 41px !important;
-  }
-  .landing_refresh .role_top {
-    gap: 10px;
-  }
-  .landing_refresh .role_top > span:not(.company_logo) {
-    font-size: 13px;
-  }
-  .landing_refresh .role_top small {
-    font-size: 9px;
-  }
-  .landing_refresh .mini_save {
-    width: 33px;
-    height: 33px;
-  }
-  .landing_refresh .role_cover h3 {
-    font-size: 29px;
-    min-height: 62px;
-    max-width: 250px;
-    margin-top: 20px;
-  }
-  .landing_refresh .role_location {
-    font-size: 10px;
-    margin-top: 12px;
-    gap: 5px;
-  }
-  .landing_refresh .role_location > span {
-    margin: 0 0 0 auto;
-    font-size: 9px;
-  }
-  .landing_refresh .role_body {
-    padding: 20px 23px 17px;
-  }
-  .landing_refresh .role_meta {
-    font-size: 9px;
-    gap: 6px;
-  }
-  .landing_refresh .role_summary {
-    min-height: 0;
-    font-size: 12px;
-    line-height: 1.8;
-    margin: 15px 0;
-  }
-  .landing_refresh .role_skills span {
-    font-size: 9px;
-    padding: 6px 8px;
-  }
-  .landing_refresh .role_salary {
-    margin: 20px 0;
-  }
-  .landing_refresh .role_salary strong {
-    font-size: 23px;
-  }
-  .landing_refresh .role_salary > span {
-    font-size: 10px;
-  }
-  .landing_refresh .role_bottom > span {
-    font-size: 9px;
-  }
-  .landing_refresh .role_link {
-    font-size: 11px;
-  }
-  .landing_refresh .role_link > span {
-    width: 35px;
-    height: 35px;
-  }
-  .landing_refresh .opportunities_note {
-    font-size: 9px;
-    line-height: 1.6;
-    align-items: start;
-    flex-wrap: nowrap;
-  }
-  .landing_refresh .opportunities_note > span:last-child {
-    display: none;
   }
   .landing_refresh .teams_section {
     padding-block: 49px;
@@ -2627,13 +1933,6 @@
   }
   .landing_refresh .team_tags > span:not(:last-child)::after {
     margin-left: 4px;
-  }
-  .landing_refresh .team_openings {
-    font-size: 7px;
-    gap: 3px;
-  }
-  .landing_refresh .team_openings strong {
-    font-size: 20px;
   }
   .landing_refresh .team_arrow {
     display: none;
@@ -2790,7 +2089,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .landing_refresh .reach_grid article,
-  .landing_refresh .reach_grid article:nth-child(3n + 1) {
+.landing_refresh .reach_grid article:nth-child(3n + 1) {
     padding: 22px 20px;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
@@ -2949,18 +2248,6 @@
   .landing_refresh .new_hero_copy > p {
     max-width: 270px;
   }
-  .landing_refresh .company_strip button {
-    font-size: 13px;
-  }
-  .landing_refresh .company_strip > div {
-    gap: 18px 7px;
-  }
-  .landing_refresh .window_tabs button {
-    padding: 8px 10px;
-  }
-  .landing_refresh .saved_link {
-    display: none;
-  }
   .landing_refresh .feature_grid article {
     padding: 24px;
   }
@@ -3003,9 +2290,6 @@
   }
   .landing_refresh .team_card {
     gap: 9px;
-  }
-  .landing_refresh .team_openings {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
