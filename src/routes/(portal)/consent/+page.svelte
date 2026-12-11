@@ -33,6 +33,12 @@
             ></span
           ></label
         >{/each}
+<label class="profile_field_check"
+        ><input type="checkbox" name="age_confirmed" required />
+        <span>I confirm I am 18 or older
+          <small class="muted">Referise is for adults. People under 18 can’t use it.</small></span
+        ></label
+      >
       {#if form?.error}<p class="form_error" role="alert">{form.error}</p>{/if}
       <div class="form_actions">
         <button type="submit" class="button button_dark">Accept and continue</button>

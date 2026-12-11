@@ -26,6 +26,9 @@ export const actions = {
     const form = await request.formData();
     const documents = await required(session_id);
     if (!documents) return fail(502, { error: "The service is unavailable. Try again shortly." });
+    // DPDP Act: under-18s need verifiable parental consent, so Referise is adults-only.
+    if (form.get("age_confirmed") !== "on")
+      return fail(400, { error: "Referise is for people 18 or older. Confirm your age to continue." });
     if (documents.some((d) => form.get(`accept_${d.doc_id}`) !== "on"))
       return fail(400, { error: "Tick each document to accept it." });
     for (const d of documents) {

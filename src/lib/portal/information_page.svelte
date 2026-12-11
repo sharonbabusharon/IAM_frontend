@@ -5,6 +5,7 @@
   import Companion from "./companion.svelte";
   import { landing_faqs } from "./landing_content.js";
   import { toast } from "./state.js";
+  import { privacy_email } from "$lib/config.js";
   export let kind = "about";
   let question_query = "";
   let name = "",
@@ -68,8 +69,20 @@
       "Some preferences and preview data are still kept in your browser; the cookie policy lists them. Clearing site data removes them. You can delete your Referise account under Profile → Preferences.",
     ],
     [
+      "Your rights",
+      "Under India’s Digital Personal Data Protection Act, 2023 you can download your data and see which employers received your profile, correct it, withdraw consent and have it erased, name a nominee, and raise a complaint. Find these under Profile → Preferences → Your data, your rights.",
+    ],
+    [
+      "Privacy contact & complaints",
+      privacy_email ? `Send privacy requests and complaints to ${privacy_email}. If we don’t resolve your complaint, you can approach the Data Protection Board of India.` : "The privacy contact has not been set up yet. If a complaint isn’t resolved, you can approach the Data Protection Board of India.",
+    ],
+    [
+      "Age",
+      "Referise is for people 18 or older. Everyone confirms their age before using the platform.",
+    ],
+    [
       "Before launch",
-      "The team must supply the final privacy policy, retention rules, contact details and any applicable consent choices before production release.",
+      "The team must supply the final privacy policy: the operator’s name, each category of data and why it’s used, retention periods, how deletion reaches the identity service and data already shared with employers, and the privacy contact.",
     ],
   ];
   // What the app stores in the browser today (src/lib/server/session_cookie.js,

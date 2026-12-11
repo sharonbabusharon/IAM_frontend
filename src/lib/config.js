@@ -16,3 +16,6 @@ export function build_sso_login_url(provider_slug, return_to) {
     });
     return iam_base_url + '/login?' + params.toString();
 }
+
+// Where privacy requests and complaints go (DPDP Act). Empty until the team sets it.
+export const privacy_email = (env.PUBLIC_PRIVACY_EMAIL || '').trim();

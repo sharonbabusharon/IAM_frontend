@@ -79,7 +79,7 @@
   import { sync_my_skills } from "$lib/portal/my_skills.js";
   import { designations as designation_terms } from "$lib/portal/reference.js";
   import Profile_fields from "$lib/portal/profile_fields.svelte";
-  import Delete_account from "$lib/portal/delete_account.svelte";
+  import Privacy_rights from "$lib/portal/privacy_rights.svelte";
   import { visibility_labels, work_types } from "$lib/portal/filter_options.js";
   import Location_select from "$lib/portal/location_select.svelte";
   import { location_label, rates } from "$lib/portal/reference.js";
@@ -642,8 +642,8 @@
                 everyone who opens your public profile link.</span
               >
             </div>
-            <Delete_account />
           </section>
+          <Privacy_rights on:edit={() => edit("profile")} />
         {/if}
       </div>
       {#if current_tab === "overview"}<aside class="profile_sidebar">
