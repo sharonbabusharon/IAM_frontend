@@ -41,3 +41,29 @@ test('analytics distinguish unavailable conversion from measured zero and exclud
   assert.equal(posting_conversion([{age:2,tier:'Premium',matched_views:20,matched_applications:0}]), 0);
   assert.equal(posting_conversion([{age:2,tier:'Premium',matched_views:40,matched_applications:5},{age:100,tier:'Premium',matched_views:40,matched_applications:40}]),12.5);
 });
+
+test('profile highlights only show analytics that help the reader', async () => {
+  const { profile_highlights } = await import('../src/lib/portal/mobile_profile_model.js');
+  const tab_href = (tab) => `/profile?public=1&tab=${tab}`;
+  const seeker = profile_highlights({ views: 62, action_rates: [], tab_href, public_view: true });
+  assert.deepEqual(seeker.map((item) => [item.id, item.href]), [['views', '/profile?public=1&tab=activity']]);
+  assert.deepEqual(profile_highlights({ views: 3, public_view: true }), []);
+  assert.deepEqual(profile_highlights({ views: 3 }).map((item) => item.value), ['3']);
+  const rates = [{ tier: 'Free', applications: 22, acted: 18, rate: 81.8 }, { tier: 'Premium', applications: 48, acted: 42, rate: 87.5 }];
+  const recruiter = profile_highlights({ views: 0, action_rates: rates, tab_href, public_view: true });
+  assert.deepEqual(recruiter.map((item) => [item.id, item.value, item.href]), [['response', '86%', '/profile?public=1&tab=activity&analytics=jobs']]);
+  assert.deepEqual(profile_highlights({ action_rates: [{ tier: 'Free', applications: 1, acted: 1, rate: 100 }] }), []);
+  assert.deepEqual(profile_highlights({}), []);
+});
+
+test('recruiter action rates need acted counts and use matched applications for premium', async () => {
+  const { recruiter_action_rates } = await import('../src/lib/portal/mobile_profile_model.js');
+  const records = [
+    { age: 10, tier: 'Free', applications: 22, acted_applications: 18 },
+    { age: 20, tier: 'Premium', applications: 90, matched_applications: 48, matched_acted_applications: 42 },
+    { age: 120, tier: 'Free', applications: 50, acted_applications: 0 },
+  ];
+  assert.deepEqual(recruiter_action_rates(records).map((row) => row.rate), [81.8, 87.5]);
+  assert.deepEqual(recruiter_action_rates([{ age: 5, tier: 'Free', applications: 10 }]).map((row) => row.rate), [null, null]);
+  assert.deepEqual(recruiter_action_rates().map((row) => row.rate), [null, null]);
+});

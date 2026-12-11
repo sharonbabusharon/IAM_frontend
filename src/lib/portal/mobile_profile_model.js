@@ -41,3 +41,30 @@ export function posting_conversion(records) {
   const applications = rows.reduce((sum, row) => sum + (Number(row.matched_applications) || 0), 0);
   return views ? Math.round(applications / views * 1000) / 10 : null;
 }
+
+// A badge must help the reader: low public counts and tiny samples stay private or hidden.
+export const highlight_rules = { public_min_views: 10, min_applications: 5 };
+export function profile_highlights({ views = null, action_rates = [], tab_href = (tab) => `/profile?tab=${tab}`, public_view = false } = {}) {
+  const items = [];
+  const view_count = Number(views) || 0;
+  if (view_count > 0 && (!public_view || view_count >= highlight_rules.public_min_views)) items.push({ id: 'views', icon: 'eye', value: String(view_count), label: 'profile views · 7 days', description: `${view_count} profile views in the past 7 days`, href: tab_href('activity') });
+  const rows = (action_rates || []).filter((row) => row?.rate != null);
+  const applications = rows.reduce((sum, row) => sum + (Number(row.applications) || 0), 0);
+  const acted = rows.reduce((sum, row) => sum + (Number(row.acted) || 0), 0);
+  if (applications >= highlight_rules.min_applications) {
+    const rate = Math.round(acted / applications * 100);
+    items.push({ id: 'response', icon: 'spark', value: `${rate}%`, label: 'response rate · 90 days', description: `Responds to ${rate}% of applicants: ${acted} of ${applications} applications acted on in the past 90 days`, href: `${tab_href('activity')}&analytics=jobs` });
+  }
+  return items;
+}
+
+// Free posts count every application; premium posts count matched (>70%) applications only. Missing counts mean no badge.
+export function recruiter_action_rates(records = [], days = 90) {
+  return ['Free', 'Premium'].map((tier) => {
+    const premium = tier === 'Premium';
+    const rows = (records || []).filter((row) => row.age <= days && row.tier === tier && (premium ? row.matched_acted_applications : row.acted_applications) != null);
+    const applications = rows.reduce((sum, row) => sum + (Number(premium ? row.matched_applications : row.applications) || 0), 0);
+    const acted = rows.reduce((sum, row) => sum + (Number(premium ? row.matched_acted_applications : row.acted_applications) || 0), 0);
+    return { tier, applications, acted, rate: applications ? Math.round(acted / applications * 1000) / 10 : null };
+  });
+}

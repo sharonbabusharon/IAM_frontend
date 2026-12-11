@@ -1,7 +1,7 @@
 <script>
   import Mobile_profile from "$lib/portal/mobile_profile.svelte";
   import Desktop_profile from "$lib/portal/desktop_profile.svelte";
-  import { posting_conversion } from "$lib/portal/mobile_profile_model.js";
+  import { recruiter_action_rates } from "$lib/portal/mobile_profile_model.js";
   import { focus_feedback } from "$lib/portal/focus_feedback.js";
   import { validate_form } from "$lib/portal/validate_form.js";
  import Profile_snapshot from "$lib/portal/profile_snapshot.svelte";
@@ -247,6 +247,16 @@
     profile.set(to_store(result.data));
     toast("Verification requested. The company will review it.");
   }
+  async function share_native() {
+    if (!$profile.saved) return toast("Save your profile first, then share it.");
+    if (!$profile.visible) return toast("Your profile is private. Make it public in Preferences to share it.");
+    const url = `${window.location.origin}/profiles/${$profile.slug}`;
+    if (navigator.share) {
+      try { return await navigator.share({ title: `${$profile.name} on Referise`, url }); }
+      catch (error) { if (error?.name === "AbortError") return; }
+    }
+    return share();
+  }
   async function share() {
     if (!$profile.saved) return toast("Save your profile first, then share it.");
     if (!$profile.visible) return toast("Your profile is private. Make it public in Preferences to share it.");
@@ -342,7 +352,7 @@
         >Back to your profile <Icon name="arrow-left" size={16} /></button
       >
     </section>
-  {:else}<Mobile_profile profile={$profile} public_view={public_preview} premium={$premium_active} {current_tab} contact_visible={shows("contact_visibility")} resume_visible={shows("resume_visibility")} views={data.analytics?.totals?.profile_views ?? null} job_count={posted_jobs.filter(job => !job.status || ['Active', 'active', 'published'].includes(job.status)).length} conversion={public_preview ? null : posting_conversion(data.analytics?.posting_records)} location_label={$location_label} availability={availability_text($profile)} {tab_href} on:edit={(event) => edit(event.detail)} on:verify={(event) => request_verification(event.detail)} on:resume={() => resume_open = true} on:share={share} /><Desktop_profile can_preview={!visitor} profile={$profile} public_view={public_preview} premium={$premium_active} {current_tab} contact_visible={shows("contact_visibility")} resume_visible={shows("resume_visibility")} views={data.analytics?.totals?.profile_views ?? null} job_count={posted_jobs.filter(job => !job.status || ['Active', 'active', 'published'].includes(job.status)).length} conversion={public_preview ? null : posting_conversion(data.analytics?.posting_records)} location_label={$location_label} availability={availability_text($profile)} {tab_href} on:edit={(event) => edit(event.detail)} on:verify={(event) => request_verification(event.detail)} on:resume={() => resume_open = true} on:share={share} /><section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} ><svelte:fragment slot="portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /></svelte:fragment>{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
+  {:else}<Mobile_profile profile={$profile} public_view={public_preview} premium={$premium_active} {current_tab} contact_visible={shows("contact_visibility")} resume_visible={shows("resume_visibility")} views={data.analytics?.totals?.profile_views ?? null} action_rates={recruiter_action_rates(data.analytics?.posting_records)} location_label={$location_label} availability={availability_text($profile)} {tab_href} on:edit={(event) => edit(event.detail)} on:verify={(event) => request_verification(event.detail)} on:resume={() => resume_open = true} on:copy={share} on:share={share_native} /><Desktop_profile can_preview={!visitor} profile={$profile} public_view={public_preview} premium={$premium_active} {current_tab} contact_visible={shows("contact_visibility")} resume_visible={shows("resume_visibility")} views={data.analytics?.totals?.profile_views ?? null} action_rates={recruiter_action_rates(data.analytics?.posting_records)} location_label={$location_label} availability={availability_text($profile)} {tab_href} on:edit={(event) => edit(event.detail)} on:verify={(event) => request_verification(event.detail)} on:resume={() => resume_open = true} on:copy={share} on:share={share_native} /><section class="profile_identity_card"><Profile_snapshot compact={current_tab !== "overview"} skills_href={`${tab_href("overview")}#profile-skills`} profile={$profile} public_view={public_preview} location_label={$location_label} availability_text={availability_text($profile)} on:edit={() => edit("profile")} on:preferences={() => edit("preferences")} ><svelte:fragment slot="portrait"><Profile_photo {initials} readonly={public_preview} premium={$premium_active} /></svelte:fragment>{#if current_tab === "overview"}<Profile_journey profile={$profile} {public_preview} on:edit={() => edit("background")} />{/if}</Profile_snapshot>
       {#if current_tab === "overview"}<div class="profile_contact_actions">
 
         {#if shows("contact_visibility")}<a
