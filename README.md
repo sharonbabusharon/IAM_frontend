@@ -1,4 +1,6 @@
-# sv
+# Referise frontend
+
+Start with [CLAUDE.md](CLAUDE.md): what this project is, where things live, coding conventions and the checks to run.
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
