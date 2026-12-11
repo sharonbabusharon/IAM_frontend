@@ -1,19 +1,7 @@
 <script>
   import { onMount as on_mount } from "svelte";
   import { page } from "$app/stores";
-  import "$lib/portal/portal.css";
-  import "$lib/portal/portal_pages.css";
-  import "$lib/portal/cobalt_pages.css";
-  import "$lib/portal/requirement_fields.css";
-  import "$lib/portal/workspace.css";
-  import "$lib/portal/refinements.css";
-  import "$lib/portal/recruiter_first.css";
-  import "$lib/portal/applicants_workspace.css";
-  import "$lib/portal/mobile_workflows.css";
-  import "$lib/portal/form_validation.css";
-  import "$lib/portal/profile_screening.css";
-  import "$lib/portal/mobile_profile.css";
-  import "$lib/portal/desktop_profile.css";
+  import "$styles/portal.css";
   import Membership_panel from "$lib/portal/membership_panel.svelte";
   import {
     hydrate_membership,

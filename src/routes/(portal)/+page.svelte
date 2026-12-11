@@ -30,7 +30,7 @@
   } from "$lib/portal/landing_content";
   // Platform counters from GET /stats (null when the backend couldn't be reached).
   export let data;
-  import "$lib/portal/landing.css";
+  import "$styles/landing.css";
 
   let advanced = default_filters();
   let query = "";

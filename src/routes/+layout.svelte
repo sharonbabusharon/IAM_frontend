@@ -1,5 +1,5 @@
 <script>
-  import "../app.css";
+  import "$styles/app.css";
   import { onMount as on_mount } from "svelte";
   import { sync_reference } from "$lib/portal/reference.js";
 

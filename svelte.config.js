@@ -4,6 +4,8 @@ import vercel_adapter from "@sveltejs/adapter-vercel";
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
   kit: {
+    // Shortcut for the stylesheets folder: import "$styles/portal.css".
+    alias: { $styles: "src/styles" },
     // A Node server (the production compose runs it behind Caddy/Cloudflare).
     adapter: process.env.VERCEL ? vercel_adapter() : adapter(),
     // Content-Security-Policy. SvelteKit adds a nonce (or hash) to its own

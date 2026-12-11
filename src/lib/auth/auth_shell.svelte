@@ -2,7 +2,7 @@
   import Logo from "$lib/portal/logo.svelte";
   import Icon from "$lib/portal/icon.svelte";
   import Companion from "$lib/portal/companion.svelte";
-  import "./auth.css";
+  import "$styles/auth.css";
   export let signup = false;
 </script>
 

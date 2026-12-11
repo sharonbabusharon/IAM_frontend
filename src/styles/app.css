@@ -1,4 +1,4 @@
-@import "./lib/portal/review_updates.css";
+@import "./review_updates.css";
 /* Global base and reset. Design tokens live on <body> in app.html. */
 
 *,
